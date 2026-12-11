@@ -1,0 +1,55 @@
+<p-toast />
+<p-confirmDialog />
+
+<div class="card">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <h2 class="text-2xl font-semibold m-0">{{ 'BAKIM.BASLIK' | cevir }}</h2>
+        <p-button [label]="'BAKIM.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+    </div>
+
+    <p-table [value]="bakimlar()" [loading]="yukleniyor()" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template #header>
+            <tr>
+                <th>{{ 'BAKIM.ARAC' | cevir }}</th>
+                <th>{{ 'BAKIM.TUR' | cevir }}</th>
+                <th>{{ 'BAKIM.TARIH' | cevir }}</th>
+                <th>{{ 'BAKIM.SONRAKI_TARIH' | cevir }}</th>
+                <th>{{ 'BAKIM.FIYAT' | cevir }}</th>
+                <th class="text-right">{{ 'GENEL.ISLEMLER' | cevir }}</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-b>
+            <tr>
+                <td class="font-medium">{{ b.arac ? (b.arac.marka + ' ' + b.arac.modelAdi) : '-' }}</td>
+                <td>{{ b.bakimTuru }}</td>
+                <td>{{ tarihYaz(b.tarih) }}</td>
+                <td>{{ tarihYaz(b.sonrakiBakimTarihi) || '-' }}</td>
+                <td>{{ b.fiyat }} ₺</td>
+                <td class="text-right">
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" (onClick)="duzenle(b)" />
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" (onClick)="sil(b)" />
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+            <tr><td colspan="6" class="text-center text-muted-color py-6">{{ 'BAKIM.YOK' | cevir }}</td></tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog [visible]="dialogAcik()" (visibleChange)="dialogAcik.set($event)" [modal]="true" [style]="{ width: '32rem' }" [header]="(duzenlenenId === null ? 'BAKIM.YENI' : 'BAKIM.DUZENLE') | cevir">
+    <form [formGroup]="form" (ngSubmit)="kaydet()" class="flex flex-col gap-4 pt-2">
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.ARAC' | cevir }} *</label><p-select formControlName="aracId" [options]="aracSecenekleri()" optionLabel="etiket" optionValue="id" [placeholder]="'BAKIM.ARAC_SEC' | cevir" appendTo="body" styleClass="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.TUR' | cevir }} *</label><input pInputText formControlName="bakimTuru" class="w-full" [placeholder]="'BAKIM.TUR_ORNEK' | cevir" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.TARIH' | cevir }} *</label><input type="date" pInputText formControlName="tarih" class="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.KM_SAAT' | cevir }}</label><p-inputNumber formControlName="kmVeyaSaat" [min]="0" styleClass="w-full" inputStyleClass="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.SONRAKI_TARIH' | cevir }}</label><input type="date" pInputText formControlName="sonrakiBakimTarihi" class="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.SONRAKI_KM' | cevir }}</label><p-inputNumber formControlName="sonrakiBakimKm" [min]="0" styleClass="w-full" inputStyleClass="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.FIYAT' | cevir }} (₺) *</label><p-inputNumber formControlName="fiyat" [min]="0" [maxFractionDigits]="2" styleClass="w-full" inputStyleClass="w-full" /></div>
+        <div><label class="block font-medium mb-2">{{ 'BAKIM.NOTLAR' | cevir }}</label><textarea pTextarea formControlName="notlar" rows="2" class="w-full"></textarea></div>
+        <div class="flex justify-end gap-2 mt-2">
+            <p-button type="button" [label]="'GENEL.VAZGEC' | cevir" severity="secondary" [text]="true" (onClick)="dialogAcik.set(false)" />
+            <p-button type="submit" [label]="'GENEL.KAYDET' | cevir" icon="pi pi-check" />
+        </div>
+    </form>
+</p-dialog>

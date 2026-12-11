@@ -5,11 +5,14 @@ import { CommonModule } from '@angular/common';
 import { StyleClassModule } from 'primeng/styleclass';
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '@/app/layout/service/layout.service';
+import { AuthService } from '../../auth.service';
+import {DilService} from '../../dil.service';
+import { CevirPipe } from '../../cevir.pipe';
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator],
+    imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, CevirPipe],
     template: ` <div class="layout-topbar">
         <div class="layout-topbar-logo-container">
             <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
@@ -39,6 +42,19 @@ import { LayoutService } from '@/app/layout/service/layout.service';
 
         <div class="layout-topbar-actions">
             <div class="layout-config-menu">
+                <button type="button" class="layout-topbar-action" (click)="auth.cikis()" title="Çıkış Yap">
+                 <i class="pi pi-sign-out"></i>
+                    <span>Çıkış</span>
+                </button>
+                <button
+                    type="button"
+                    class="layout-topbar-action"
+                    (click)="dil.degistir(dil.dil() === 'tr' ? 'en' : 'tr')"
+                    title="Dil Değiştir / Change Language"
+>
+                   <i class="pi pi-globe"></i>
+                   <span>{{ dil.dil().toUpperCase() }}</span>
+                </button>
                 <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()">
                     <i [ngClass]="{ 'pi ': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
                 </button>
@@ -64,6 +80,7 @@ import { LayoutService } from '@/app/layout/service/layout.service';
 
             <div class="layout-topbar-menu hidden lg:block">
                 <div class="layout-topbar-menu-content">
+                    
                     <button type="button" class="layout-topbar-action">
                         <i class="pi pi-calendar"></i>
                         <span>Calendar</span>
@@ -82,6 +99,8 @@ import { LayoutService } from '@/app/layout/service/layout.service';
     </div>`
 })
 export class AppTopbar {
+    auth = inject(AuthService);
+    dil = inject(DilService);
     items!: MenuItem[];
 
     layoutService = inject(LayoutService);

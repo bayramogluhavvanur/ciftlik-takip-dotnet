@@ -1,0 +1,29 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: ./api
+    ports:
+      - "5080:5080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Varsayilan: "Data Source=/data/ciftlik.db"
+      ConnectionStrings__Redis: "redis:6379"
+      Jwt__Key: "ciftlik-takip-cok-uzun-ve-gizli-jwt-anahtari-en-az-32-karakter"
+    volumes:
+      - api_data:/data
+    depends_on:
+      - redis
+
+  web:
+    build: ./web
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+volumes:
+  api_data:

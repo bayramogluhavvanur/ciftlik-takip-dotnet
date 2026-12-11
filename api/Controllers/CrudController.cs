@@ -3,6 +3,8 @@ using Ciftlik.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using Microsoft.Extensions.Caching.Distributed;
 
 namespace Ciftlik.Api.Controllers;
 
@@ -12,6 +14,15 @@ namespace Ciftlik.Api.Controllers;
 public abstract class CrudController<T>(AppDbContext db) : ControllerBase where T : class, IVarlik
 {
     protected AppDbContext Db => db;
+    private static readonly JsonSerializerOptions JsonAyar = new(JsonSerializerDefaults.Web);
+    private IDistributedCache? Cache => HttpContext.RequestServices.GetService<IDistributedCache>();
+    private string CacheAnahtari => $"liste:{typeof(T).Name}:{db.MevcutSahipId}";
+
+    private async Task CacheTemizle()
+    {
+      if (Cache is null) return;
+      try { await Cache.RemoveAsync(CacheAnahtari); } catch { }
+    }
 
     protected virtual IQueryable<T> Sorgu() => db.Set<T>().AsNoTracking();
 
@@ -25,9 +36,36 @@ public abstract class CrudController<T>(AppDbContext db) : ControllerBase where 
             nav.CurrentValue = null;
     }
 
-    [HttpGet]
-    public async Task<ActionResult<List<T>>> Listele() =>
-        await Sorgu().OrderByDescending(x => x.Id).ToListAsync();
+[HttpGet]
+public async Task<ActionResult<List<T>>> Listele()
+{
+    if (Cache is not null)
+    {
+        try
+        {
+            var kayitli = await Cache.GetStringAsync(CacheAnahtari);
+            if (kayitli is not null)
+                return JsonSerializer.Deserialize<List<T>>(kayitli, JsonAyar)!;
+        }
+        catch { }
+    }
+
+    var liste = await Sorgu().OrderByDescending(x => x.Id).ToListAsync();
+
+    if (Cache is not null)
+    {
+        try
+        {
+            await Cache.SetStringAsync(
+                CacheAnahtari,
+                JsonSerializer.Serialize(liste, JsonAyar),
+                new DistributedCacheEntryOptions { AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5) });
+        }
+        catch { }
+    }
+
+    return liste;
+}
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<T>> Getir(int id)
@@ -45,6 +83,7 @@ public abstract class CrudController<T>(AppDbContext db) : ControllerBase where 
 
         db.Set<T>().Add(veri);
         await db.SaveChangesAsync();
+        await CacheTemizle();
         return CreatedAtAction(nameof(Getir), new { id = veri.Id }, veri);
     }
 
@@ -60,6 +99,7 @@ public abstract class CrudController<T>(AppDbContext db) : ControllerBase where 
 
         db.Entry(mevcut).CurrentValues.SetValues(veri);
         await db.SaveChangesAsync();
+        await CacheTemizle();
         return NoContent();
     }
 
@@ -70,6 +110,7 @@ public abstract class CrudController<T>(AppDbContext db) : ControllerBase where 
         if (veri is null) return NotFound();
         db.Set<T>().Remove(veri);
         await db.SaveChangesAsync();
+        await CacheTemizle();
         return NoContent();
     }
 }

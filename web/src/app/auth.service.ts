@@ -23,6 +23,11 @@ export class AuthService {
       .post<{ token: string }>(`${API_URL}/auth/giris`, { kullaniciAdi, sifre })
       .pipe(tap(yanit => localStorage.setItem(this.anahtar, yanit.token)));
   }
+kayit(kullaniciAdi: string, email: string, telefon: string, sifre: string) {
+        return this.http
+            .post<{ token: string }>(`${API_URL}/auth/kayit`, { kullaniciAdi, email, telefon, sifre })
+            .pipe(tap(yanit => localStorage.setItem(this.anahtar, yanit.token)));
+    }
 
   cikis() {
     localStorage.removeItem(this.anahtar);

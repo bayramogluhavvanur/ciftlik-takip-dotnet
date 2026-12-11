@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseSentry();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IKullaniciServisi, KullaniciServisi>();
@@ -40,6 +41,11 @@ builder.Services.AddAuthorization();
 builder.Services.AddCors(o => o.AddPolicy("Angular", p =>
     p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
 
+var redisBaglanti = builder.Configuration.GetConnectionString("Redis");
+if (!string.IsNullOrEmpty(redisBaglanti))
+    builder.Services.AddStackExchangeRedisCache(o => o.Configuration = redisBaglanti);
+else
+    builder.Services.AddDistributedMemoryCache();
 builder.Services.AddControllers();
 
 var app = builder.Build();

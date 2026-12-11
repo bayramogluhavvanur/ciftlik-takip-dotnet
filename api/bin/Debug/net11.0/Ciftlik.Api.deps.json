@@ -13,7 +13,9 @@
           "Microsoft.AspNetCore.OpenApi": "11.0.0",
           "Microsoft.Bcl.Cryptography": "11.0.1",
           "Microsoft.EntityFrameworkCore.Design": "11.0.1",
-          "Microsoft.EntityFrameworkCore.Sqlite": "11.0.1"
+          "Microsoft.EntityFrameworkCore.Sqlite": "11.0.1",
+          "Microsoft.Extensions.Caching.StackExchangeRedis": "11.0.1",
+          "Sentry.AspNetCore": "7.1.0"
         },
         "runtime": {
           "Ciftlik.Api.dll": {}
@@ -519,6 +521,18 @@
           }
         }
       },
+      "Microsoft.Extensions.Caching.StackExchangeRedis/11.0.1": {
+        "dependencies": {
+          "StackExchange.Redis": "2.7.27"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Caching.StackExchangeRedis.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Extensions.Caching.StackExchangeRedis.dll"
+          }
+        }
+      },
       "Microsoft.Extensions.DependencyModel/11.0.1": {
         "runtime": {
           "lib/net11.0/Microsoft.Extensions.DependencyModel.dll": {
@@ -635,6 +649,48 @@
             "assemblyVersion": "3.0.0.0",
             "fileVersion": "3.0.0.1",
             "localPath": "Mono.TextTemplating.dll"
+          }
+        }
+      },
+      "Pipelines.Sockets.Unofficial/2.2.8": {
+        "runtime": {
+          "lib/net5.0/Pipelines.Sockets.Unofficial.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "2.2.8.1080",
+            "localPath": "Pipelines.Sockets.Unofficial.dll"
+          }
+        }
+      },
+      "Sentry/7.1.0": {
+        "runtime": {
+          "lib/net11.0/Sentry.dll": {
+            "assemblyVersion": "7.1.0.0",
+            "fileVersion": "7.1.0.0",
+            "localPath": "Sentry.dll"
+          }
+        }
+      },
+      "Sentry.AspNetCore/7.1.0": {
+        "dependencies": {
+          "Sentry.Extensions.Logging": "7.1.0"
+        },
+        "runtime": {
+          "lib/net11.0/Sentry.AspNetCore.dll": {
+            "assemblyVersion": "7.1.0.0",
+            "fileVersion": "7.1.0.0",
+            "localPath": "Sentry.AspNetCore.dll"
+          }
+        }
+      },
+      "Sentry.Extensions.Logging/7.1.0": {
+        "dependencies": {
+          "Sentry": "7.1.0"
+        },
+        "runtime": {
+          "lib/net11.0/Sentry.Extensions.Logging.dll": {
+            "assemblyVersion": "7.1.0.0",
+            "fileVersion": "7.1.0.0",
+            "localPath": "Sentry.Extensions.Logging.dll"
           }
         }
       },
@@ -861,6 +917,18 @@
           }
         }
       },
+      "StackExchange.Redis/2.7.27": {
+        "dependencies": {
+          "Pipelines.Sockets.Unofficial": "2.2.8"
+        },
+        "runtime": {
+          "lib/net6.0/StackExchange.Redis.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.7.27.49176",
+            "localPath": "StackExchange.Redis.dll"
+          }
+        }
+      },
       "System.CodeDom/6.0.0": {
         "runtime": {
           "lib/net6.0/System.CodeDom.dll": {
@@ -1082,6 +1150,13 @@
       "path": "microsoft.entityframeworkcore.sqlite.core/11.0.1",
       "hashPath": "microsoft.entityframeworkcore.sqlite.core.11.0.1.nupkg.sha512"
     },
+    "Microsoft.Extensions.Caching.StackExchangeRedis/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8lXcDmsCOj+J+p/AvB5OdAi69eHh3k4+Y+V0mqkwZ5mV6YRNs1oQiRHIU6TlmF3fBG4IavYoaDBAeo9HGXAbxg==",
+      "path": "microsoft.extensions.caching.stackexchangeredis/11.0.1",
+      "hashPath": "microsoft.extensions.caching.stackexchangeredis.11.0.1.nupkg.sha512"
+    },
     "Microsoft.Extensions.DependencyModel/11.0.1": {
       "type": "package",
       "serviceable": true,
@@ -1159,6 +1234,34 @@
       "path": "mono.texttemplating/3.0.0",
       "hashPath": "mono.texttemplating.3.0.0.nupkg.sha512"
     },
+    "Pipelines.Sockets.Unofficial/2.2.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zG2FApP5zxSx6OcdJQLbZDk2AVlN2BNQD6MorwIfV6gVj0RRxWPEp2LXAxqDGZqeNV1Zp0BNPcNaey/GXmTdvQ==",
+      "path": "pipelines.sockets.unofficial/2.2.8",
+      "hashPath": "pipelines.sockets.unofficial.2.2.8.nupkg.sha512"
+    },
+    "Sentry/7.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bI0DJ6Zr9Q1zjwPku5rTCQ/wiOCTKowqyOhlDCIsuVJSf1a0RbItjJsbH0fTvygJi2wC0KLLxGYqBRr+aA/9Qg==",
+      "path": "sentry/7.1.0",
+      "hashPath": "sentry.7.1.0.nupkg.sha512"
+    },
+    "Sentry.AspNetCore/7.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kUc0X0t5QmZr2xx/Oq4eOf6KhThnpDhPbNQNm/XSIETZRMX1AKPd5F8pEcgl+PsjbCDm2So1fYPyRDYOxbkWkg==",
+      "path": "sentry.aspnetcore/7.1.0",
+      "hashPath": "sentry.aspnetcore.7.1.0.nupkg.sha512"
+    },
+    "Sentry.Extensions.Logging/7.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Xmzb5vurOV+73AvsHdl5IYledSKPOk27pGw6C0E7Ka2RRZ8HeVQSSZscsE/8VKK8jHUwpbpLlDzNuSFL07TcOA==",
+      "path": "sentry.extensions.logging/7.1.0",
+      "hashPath": "sentry.extensions.logging.7.1.0.nupkg.sha512"
+    },
     "SQLite/3.53.4": {
       "type": "package",
       "serviceable": true,
@@ -1193,6 +1296,13 @@
       "sha512": "sha512-um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
       "path": "sqlitepclraw.provider.e_sqlite3/3.0.5",
       "hashPath": "sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
+    },
+    "StackExchange.Redis/2.7.27": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Uqc2OQHglqj9/FfGQ6RkKFkZfHySfZlfmbCl+hc+u2I/IqunfelQ7QJi7ZhvAJxUtu80pildVX6NPLdDaUffOw==",
+      "path": "stackexchange.redis/2.7.27",
+      "hashPath": "stackexchange.redis.2.7.27.nupkg.sha512"
     },
     "System.CodeDom/6.0.0": {
       "type": "package",

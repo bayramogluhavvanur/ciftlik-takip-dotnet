@@ -179,3 +179,10 @@ C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\refint\Ciftlik.Api.dll
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\Ciftlik.Api.pdb
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\Ciftlik.Api.genruntimeconfig.cache
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\ref\Ciftlik.Api.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Microsoft.Extensions.Caching.StackExchangeRedis.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Pipelines.Sockets.Unofficial.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\StackExchange.Redis.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.AspNetCore.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.Extensions.Logging.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\Sentry.Attributes.cs

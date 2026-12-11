@@ -11,17 +11,24 @@ namespace Ciftlik.Api.Controllers;
 [Route("api/auth")]
 public class AuthController(UserManager<IdentityUser> kullanicilar, IConfiguration ayar) : ControllerBase
 {
-    public record GirisIstegi(string KullaniciAdi, string Sifre);
+public record GirisIstegi(string KullaniciAdi, string Sifre);
+    public record KayitIstegi(string KullaniciAdi, string Email, string Telefon, string Sifre);
 
     [HttpPost("kayit")]
-    public async Task<IActionResult> Kayit(GirisIstegi istek)
+    public async Task<IActionResult> Kayit(KayitIstegi istek)
     {
-        var sonuc = await kullanicilar.CreateAsync(
-            new IdentityUser { UserName = istek.KullaniciAdi }, istek.Sifre);
+        var kullanici = new IdentityUser
+        {
+            UserName = istek.KullaniciAdi,
+            Email = istek.Email,
+            PhoneNumber = istek.Telefon
+        };
+
+        var sonuc = await kullanicilar.CreateAsync(kullanici, istek.Sifre);
         if (!sonuc.Succeeded)
             return BadRequest(new { hatalar = sonuc.Errors.Select(e => e.Description) });
 
-        return await Giris(istek); // kayıttan sonra doğrudan giriş yap
+        return await Giris(new GirisIstegi(istek.KullaniciAdi, istek.Sifre));
     }
 
     [HttpPost("giris")]

@@ -18,6 +18,7 @@
     <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore.design\11.0.1\build\net11.0\Microsoft.EntityFrameworkCore.Design.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore.design\11.0.1\build\net11.0\Microsoft.EntityFrameworkCore.Design.props')" />
   </ImportGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <PkgSentry Condition=" '$(PkgSentry)' == '' ">C:\Users\bayra\.nuget\packages\sentry\7.1.0</PkgSentry>
     <PkgMicrosoft_CodeAnalysis_Analyzers Condition=" '$(PkgMicrosoft_CodeAnalysis_Analyzers)' == '' ">C:\Users\bayra\.nuget\packages\microsoft.codeanalysis.analyzers\5.9.0-1.26328.17</PkgMicrosoft_CodeAnalysis_Analyzers>
     <PkgMicrosoft_Build_Framework Condition=" '$(PkgMicrosoft_Build_Framework)' == '' ">C:\Users\bayra\.nuget\packages\microsoft.build.framework\18.9.6</PkgMicrosoft_Build_Framework>
   </PropertyGroup>

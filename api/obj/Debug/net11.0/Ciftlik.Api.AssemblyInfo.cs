@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ciftlik.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3cd2bae8c3641fe0ad804356ec4eca9f292d6d8b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4193482743ac0976f50761f33df3b7da5d41569")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ciftlik.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ciftlik.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
