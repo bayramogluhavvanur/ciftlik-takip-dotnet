@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ciftlik
-      POSTGRES_USER: ciftlik
-      POSTGRES_PASSWORD: GucluBirSifre123
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ciftlik -d ciftlik"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -28,7 +28,11 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__Varsayilan: "Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=GucluBirSifre123"
       ConnectionStrings__Redis: "redis:6379"
-      Jwt__Key: "ciftlik-takip-cok-uzun-ve-gizli-jwt-anahtari-en-az-32-karakter"
+      Jwt__Key: ${JWT_KEY}
+      Mail__SmtpHost: ${MAIL_HOST}
+      Mail__SmtpPort: ${MAIL_PORT}
+      Mail__Gonderen: ${MAIL_GONDEREN}
+      Mail__Sifre: ${MAIL_SIFRE}
     depends_on:
       postgres:
         condition: service_healthy
