@@ -75,13 +75,13 @@
               "target": "Package",
               "version": "[11.0.1, )"
             },
-            "Microsoft.EntityFrameworkCore.Sqlite": {
-              "target": "Package",
-              "version": "[11.0.1, )"
-            },
             "Microsoft.Extensions.Caching.StackExchangeRedis": {
               "target": "Package",
               "version": "[11.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[11.0.0, )"
             },
             "Sentry.AspNetCore": {
               "target": "Package",
