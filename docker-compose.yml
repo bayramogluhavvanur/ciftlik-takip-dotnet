@@ -1,4 +1,20 @@
 services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ciftlik
+      POSTGRES_USER: ciftlik
+      POSTGRES_PASSWORD: GucluBirSifre123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ciftlik -d ciftlik"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   redis:
     image: redis:7-alpine
     ports:
@@ -10,13 +26,14 @@ services:
       - "5080:5080"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__Varsayilan: "Data Source=/data/ciftlik.db"
+      ConnectionStrings__Varsayilan: "Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=GucluBirSifre123"
       ConnectionStrings__Redis: "redis:6379"
       Jwt__Key: "ciftlik-takip-cok-uzun-ve-gizli-jwt-anahtari-en-az-32-karakter"
-    volumes:
-      - api_data:/data
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
   web:
     build: ./web
@@ -26,4 +43,4 @@ services:
       - api
 
 volumes:
-  api_data:
+  pg_data:

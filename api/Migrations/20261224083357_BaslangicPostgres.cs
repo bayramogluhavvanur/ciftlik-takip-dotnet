@@ -1,12 +1,13 @@
 using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace Ciftlik.Api.Migrations;
 
 /// <inheritdoc />
-public partial class _20261210080345_Baslangic : Migration
+public partial class _20261224083357_BaslangicPostgres : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,14 +16,14 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Araclar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                Tur = table.Column<string>(type: "TEXT", nullable: false),
-                Marka = table.Column<string>(type: "TEXT", nullable: false),
-                ModelAdi = table.Column<string>(type: "TEXT", nullable: false),
-                Plaka = table.Column<string>(type: "TEXT", nullable: true),
-                KmVeyaSaat = table.Column<int>(type: "INTEGER", nullable: false),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                Tur = table.Column<string>(type: "text", nullable: false),
+                Marka = table.Column<string>(type: "text", nullable: false),
+                ModelAdi = table.Column<string>(type: "text", nullable: false),
+                Plaka = table.Column<string>(type: "text", nullable: true),
+                KmVeyaSaat = table.Column<int>(type: "integer", nullable: false),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -33,10 +34,10 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetRoles",
             columns: table => new
             {
-                Id = table.Column<string>(type: "TEXT", nullable: false),
-                Name = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                NormalizedName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                ConcurrencyStamp = table.Column<string>(type: "TEXT", nullable: true)
+                Id = table.Column<string>(type: "text", nullable: false),
+                Name = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                NormalizedName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                ConcurrencyStamp = table.Column<string>(type: "text", nullable: true)
             },
             constraints: table =>
             {
@@ -47,21 +48,21 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetUsers",
             columns: table => new
             {
-                Id = table.Column<string>(type: "TEXT", nullable: false),
-                UserName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                NormalizedUserName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                Email = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                NormalizedEmail = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                EmailConfirmed = table.Column<bool>(type: "INTEGER", nullable: false),
-                PasswordHash = table.Column<string>(type: "TEXT", nullable: true),
-                SecurityStamp = table.Column<string>(type: "TEXT", nullable: true),
-                ConcurrencyStamp = table.Column<string>(type: "TEXT", nullable: true),
-                PhoneNumber = table.Column<string>(type: "TEXT", nullable: true),
-                PhoneNumberConfirmed = table.Column<bool>(type: "INTEGER", nullable: false),
-                TwoFactorEnabled = table.Column<bool>(type: "INTEGER", nullable: false),
-                LockoutEnd = table.Column<DateTimeOffset>(type: "TEXT", nullable: true),
-                LockoutEnabled = table.Column<bool>(type: "INTEGER", nullable: false),
-                AccessFailedCount = table.Column<int>(type: "INTEGER", nullable: false)
+                Id = table.Column<string>(type: "text", nullable: false),
+                UserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                NormalizedUserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                Email = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                NormalizedEmail = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                EmailConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                PasswordHash = table.Column<string>(type: "text", nullable: true),
+                SecurityStamp = table.Column<string>(type: "text", nullable: true),
+                ConcurrencyStamp = table.Column<string>(type: "text", nullable: true),
+                PhoneNumber = table.Column<string>(type: "text", nullable: true),
+                PhoneNumberConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                TwoFactorEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                LockoutEnd = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                LockoutEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                AccessFailedCount = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>
             {
@@ -69,18 +70,35 @@ public partial class _20261210080345_Baslangic : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "BildirimKayitlari",
+            columns: table => new
+            {
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                Tur = table.Column<string>(type: "text", nullable: false),
+                KayitId = table.Column<int>(type: "integer", nullable: false),
+                SahipId = table.Column<string>(type: "text", nullable: false),
+                KalanGunEsigi = table.Column<int>(type: "integer", nullable: false),
+                GonderimTarihi = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_BildirimKayitlari", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
             name: "Hayvanlar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                KupeNo = table.Column<string>(type: "TEXT", nullable: true),
-                Isim = table.Column<string>(type: "TEXT", nullable: true),
-                Cins = table.Column<string>(type: "TEXT", nullable: true),
-                Cinsiyet = table.Column<string>(type: "TEXT", nullable: false),
-                DogumTarihi = table.Column<DateOnly>(type: "TEXT", nullable: true),
-                Durum = table.Column<string>(type: "TEXT", nullable: false),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                KupeNo = table.Column<string>(type: "text", nullable: true),
+                Isim = table.Column<string>(type: "text", nullable: true),
+                Cins = table.Column<string>(type: "text", nullable: true),
+                Cinsiyet = table.Column<string>(type: "text", nullable: false),
+                DogumTarihi = table.Column<DateOnly>(type: "date", nullable: true),
+                Durum = table.Column<string>(type: "text", nullable: false),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -91,12 +109,12 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Tarlalar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                Isim = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                Donum = table.Column<decimal>(type: "TEXT", nullable: true),
-                Notlar = table.Column<string>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                Isim = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                Donum = table.Column<decimal>(type: "numeric", nullable: true),
+                Notlar = table.Column<string>(type: "text", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -107,17 +125,17 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Bakimlar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                AracId = table.Column<int>(type: "INTEGER", nullable: false),
-                BakimTuru = table.Column<string>(type: "TEXT", nullable: false),
-                Tarih = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                KmVeyaSaat = table.Column<int>(type: "INTEGER", nullable: true),
-                SonrakiBakimTarihi = table.Column<DateOnly>(type: "TEXT", nullable: true),
-                SonrakiBakimKm = table.Column<int>(type: "INTEGER", nullable: true),
-                Fiyat = table.Column<decimal>(type: "TEXT", nullable: false),
-                Notlar = table.Column<string>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                AracId = table.Column<int>(type: "integer", nullable: false),
+                BakimTuru = table.Column<string>(type: "text", nullable: false),
+                Tarih = table.Column<DateOnly>(type: "date", nullable: false),
+                KmVeyaSaat = table.Column<int>(type: "integer", nullable: true),
+                SonrakiBakimTarihi = table.Column<DateOnly>(type: "date", nullable: true),
+                SonrakiBakimKm = table.Column<int>(type: "integer", nullable: true),
+                Fiyat = table.Column<decimal>(type: "numeric", nullable: false),
+                Notlar = table.Column<string>(type: "text", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -134,12 +152,12 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Belgeler",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                AracId = table.Column<int>(type: "INTEGER", nullable: false),
-                BelgeTuru = table.Column<string>(type: "TEXT", nullable: false),
-                BitisTarihi = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                AracId = table.Column<int>(type: "integer", nullable: false),
+                BelgeTuru = table.Column<string>(type: "text", nullable: false),
+                BitisTarihi = table.Column<DateOnly>(type: "date", nullable: false),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -156,11 +174,11 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetRoleClaims",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                RoleId = table.Column<string>(type: "TEXT", nullable: false),
-                ClaimType = table.Column<string>(type: "TEXT", nullable: true),
-                ClaimValue = table.Column<string>(type: "TEXT", nullable: true)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                RoleId = table.Column<string>(type: "text", nullable: false),
+                ClaimType = table.Column<string>(type: "text", nullable: true),
+                ClaimValue = table.Column<string>(type: "text", nullable: true)
             },
             constraints: table =>
             {
@@ -177,11 +195,11 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetUserClaims",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                UserId = table.Column<string>(type: "TEXT", nullable: false),
-                ClaimType = table.Column<string>(type: "TEXT", nullable: true),
-                ClaimValue = table.Column<string>(type: "TEXT", nullable: true)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                UserId = table.Column<string>(type: "text", nullable: false),
+                ClaimType = table.Column<string>(type: "text", nullable: true),
+                ClaimValue = table.Column<string>(type: "text", nullable: true)
             },
             constraints: table =>
             {
@@ -198,10 +216,10 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetUserLogins",
             columns: table => new
             {
-                LoginProvider = table.Column<string>(type: "TEXT", nullable: false),
-                ProviderKey = table.Column<string>(type: "TEXT", nullable: false),
-                ProviderDisplayName = table.Column<string>(type: "TEXT", nullable: true),
-                UserId = table.Column<string>(type: "TEXT", nullable: false)
+                LoginProvider = table.Column<string>(type: "text", nullable: false),
+                ProviderKey = table.Column<string>(type: "text", nullable: false),
+                ProviderDisplayName = table.Column<string>(type: "text", nullable: true),
+                UserId = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
             {
@@ -218,8 +236,8 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetUserRoles",
             columns: table => new
             {
-                UserId = table.Column<string>(type: "TEXT", nullable: false),
-                RoleId = table.Column<string>(type: "TEXT", nullable: false)
+                UserId = table.Column<string>(type: "text", nullable: false),
+                RoleId = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
             {
@@ -242,10 +260,10 @@ public partial class _20261210080345_Baslangic : Migration
             name: "AspNetUserTokens",
             columns: table => new
             {
-                UserId = table.Column<string>(type: "TEXT", nullable: false),
-                LoginProvider = table.Column<string>(type: "TEXT", nullable: false),
-                Name = table.Column<string>(type: "TEXT", nullable: false),
-                Value = table.Column<string>(type: "TEXT", nullable: true)
+                UserId = table.Column<string>(type: "text", nullable: false),
+                LoginProvider = table.Column<string>(type: "text", nullable: false),
+                Name = table.Column<string>(type: "text", nullable: false),
+                Value = table.Column<string>(type: "text", nullable: true)
             },
             constraints: table =>
             {
@@ -262,14 +280,14 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Asilar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                HayvanId = table.Column<int>(type: "INTEGER", nullable: false),
-                AsiAdi = table.Column<string>(type: "TEXT", nullable: false),
-                Durum = table.Column<string>(type: "TEXT", nullable: false),
-                Tarih = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                SonrakiAsiTarihi = table.Column<DateOnly>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                HayvanId = table.Column<int>(type: "integer", nullable: false),
+                AsiAdi = table.Column<string>(type: "text", nullable: false),
+                Durum = table.Column<string>(type: "text", nullable: false),
+                Tarih = table.Column<DateOnly>(type: "date", nullable: false),
+                SonrakiAsiTarihi = table.Column<DateOnly>(type: "date", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -286,14 +304,14 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Ilaclar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                HayvanId = table.Column<int>(type: "INTEGER", nullable: true),
-                IlacAdi = table.Column<string>(type: "TEXT", nullable: false),
-                Tarih = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                Fiyat = table.Column<decimal>(type: "TEXT", nullable: false),
-                Notlar = table.Column<string>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                HayvanId = table.Column<int>(type: "integer", nullable: true),
+                IlacAdi = table.Column<string>(type: "text", nullable: false),
+                Tarih = table.Column<DateOnly>(type: "date", nullable: false),
+                Fiyat = table.Column<decimal>(type: "numeric", nullable: false),
+                Notlar = table.Column<string>(type: "text", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -310,16 +328,16 @@ public partial class _20261210080345_Baslangic : Migration
             name: "YemKayitlari",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                Islem = table.Column<string>(type: "TEXT", nullable: false),
-                Tarih = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                YemTuru = table.Column<string>(type: "TEXT", nullable: false),
-                MiktarKg = table.Column<decimal>(type: "TEXT", nullable: false),
-                ToplamFiyat = table.Column<decimal>(type: "TEXT", nullable: true),
-                HayvanId = table.Column<int>(type: "INTEGER", nullable: true),
-                Notlar = table.Column<string>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                Islem = table.Column<string>(type: "text", nullable: false),
+                Tarih = table.Column<DateOnly>(type: "date", nullable: false),
+                YemTuru = table.Column<string>(type: "text", nullable: false),
+                MiktarKg = table.Column<decimal>(type: "numeric", nullable: false),
+                ToplamFiyat = table.Column<decimal>(type: "numeric", nullable: true),
+                HayvanId = table.Column<int>(type: "integer", nullable: true),
+                Notlar = table.Column<string>(type: "text", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -336,13 +354,13 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Ekimler",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                TarlaId = table.Column<int>(type: "INTEGER", nullable: false),
-                Urun = table.Column<string>(type: "TEXT", nullable: false),
-                EkimTarihi = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                TahminiBicimTarihi = table.Column<DateOnly>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                TarlaId = table.Column<int>(type: "integer", nullable: false),
+                Urun = table.Column<string>(type: "text", nullable: false),
+                EkimTarihi = table.Column<DateOnly>(type: "date", nullable: false),
+                TahminiBicimTarihi = table.Column<DateOnly>(type: "date", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -359,14 +377,14 @@ public partial class _20261210080345_Baslangic : Migration
             name: "TarlaIslemleri",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                TarlaId = table.Column<int>(type: "INTEGER", nullable: false),
-                IslemTuru = table.Column<string>(type: "TEXT", nullable: false),
-                Tarih = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                MaddeVeMiktar = table.Column<string>(type: "TEXT", nullable: true),
-                Notlar = table.Column<string>(type: "TEXT", nullable: true),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                TarlaId = table.Column<int>(type: "integer", nullable: false),
+                IslemTuru = table.Column<string>(type: "text", nullable: false),
+                Tarih = table.Column<DateOnly>(type: "date", nullable: false),
+                MaddeVeMiktar = table.Column<string>(type: "text", nullable: true),
+                Notlar = table.Column<string>(type: "text", nullable: true),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -383,13 +401,13 @@ public partial class _20261210080345_Baslangic : Migration
             name: "Hasatlar",
             columns: table => new
             {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                EkimId = table.Column<int>(type: "INTEGER", nullable: false),
-                BicimTarihi = table.Column<DateOnly>(type: "TEXT", nullable: false),
-                UrunTuru = table.Column<string>(type: "TEXT", nullable: false),
-                BalyaSayisi = table.Column<int>(type: "INTEGER", nullable: false),
-                SahipId = table.Column<string>(type: "TEXT", maxLength: 450, nullable: false)
+                Id = table.Column<int>(type: "integer", nullable: false)
+                    .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                EkimId = table.Column<int>(type: "integer", nullable: false),
+                BicimTarihi = table.Column<DateOnly>(type: "date", nullable: false),
+                UrunTuru = table.Column<string>(type: "text", nullable: false),
+                BalyaSayisi = table.Column<int>(type: "integer", nullable: false),
+                SahipId = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false)
             },
             constraints: table =>
             {
@@ -561,6 +579,9 @@ public partial class _20261210080345_Baslangic : Migration
 
         migrationBuilder.DropTable(
             name: "Belgeler");
+
+        migrationBuilder.DropTable(
+            name: "BildirimKayitlari");
 
         migrationBuilder.DropTable(
             name: "Hasatlar");

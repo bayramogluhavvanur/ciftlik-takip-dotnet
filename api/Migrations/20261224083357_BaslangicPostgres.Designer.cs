@@ -5,49 +5,56 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace Ciftlik.Api.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261218195512_BildirimKaydiEklendi")]
-partial class _20261218195512_BildirimKaydiEklendi
+[Migration("20261224083357_BaslangicPostgres")]
+partial class _20261224083357_BaslangicPostgres
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("Ciftlik.Api.Models.Arac", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int>("KmVeyaSaat")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Marka")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ModelAdi")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Plaka")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<string>("Tur")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -58,31 +65,33 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Asi", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("AsiAdi")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Durum")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("HayvanId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<DateOnly?>("SonrakiAsiTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<DateOnly>("Tarih")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.HasKey("Id");
 
@@ -95,39 +104,41 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Bakim", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int>("AracId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("BakimTuru")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<decimal>("Fiyat")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<int?>("KmVeyaSaat")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Notlar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<int?>("SonrakiBakimKm")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<DateOnly?>("SonrakiBakimTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<DateOnly>("Tarih")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.HasKey("Id");
 
@@ -140,24 +151,26 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Belge", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int>("AracId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("BelgeTuru")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<DateOnly>("BitisTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.HasKey("Id");
 
@@ -170,26 +183,28 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.BildirimKaydi", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<DateTime>("GonderimTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<int>("KalanGunEsigi")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<int>("KayitId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Tur")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -198,27 +213,29 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Ekim", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<DateOnly>("EkimTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<DateOnly?>("TahminiBicimTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<int>("TarlaId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Urun")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -231,27 +248,29 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Hasat", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int>("BalyaSayisi")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<DateOnly>("BicimTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<int>("EkimId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<string>("UrunTuru")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -264,34 +283,36 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Hayvan", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("Cins")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Cinsiyet")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<DateOnly?>("DogumTarihi")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<string>("Durum")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Isim")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("KupeNo")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.HasKey("Id");
 
@@ -302,30 +323,32 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Ilac", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<decimal>("Fiyat")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<int?>("HayvanId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("IlacAdi")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Notlar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<DateOnly>("Tarih")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.HasKey("Id");
 
@@ -338,25 +361,27 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.Tarla", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<decimal?>("Donum")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<string>("Isim")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(100)");
 
                 b.Property<string>("Notlar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.HasKey("Id");
 
@@ -367,30 +392,32 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.TarlaIslemi", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("IslemTuru")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("MaddeVeMiktar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Notlar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<DateOnly>("Tarih")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<int>("TarlaId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.HasKey("Id");
 
@@ -403,37 +430,39 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Ciftlik.Api.Models.YemKaydi", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<int?>("HayvanId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("Islem")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<decimal>("MiktarKg")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<string>("Notlar")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("SahipId")
                     .IsRequired()
                     .HasMaxLength(450)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(450)");
 
                 b.Property<DateOnly>("Tarih")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("date");
 
                 b.Property<decimal?>("ToplamFiyat")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("numeric");
 
                 b.Property<string>("YemTuru")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -447,19 +476,19 @@ partial class _20261218195512_BildirimKaydiEklendi
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
             {
                 b.Property<string>("Id")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ConcurrencyStamp")
                     .IsConcurrencyToken()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Name")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.Property<string>("NormalizedName")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.HasKey("Id");
 
@@ -472,19 +501,21 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("ClaimType")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ClaimValue")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("RoleId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -496,54 +527,54 @@ partial class _20261218195512_BildirimKaydiEklendi
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
             {
                 b.Property<string>("Id")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<int>("AccessFailedCount")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
 
                 b.Property<string>("ConcurrencyStamp")
                     .IsConcurrencyToken()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Email")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.Property<bool>("EmailConfirmed")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("boolean");
 
                 b.Property<bool>("LockoutEnabled")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("boolean");
 
                 b.Property<DateTimeOffset?>("LockoutEnd")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<string>("NormalizedEmail")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.Property<string>("NormalizedUserName")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.Property<string>("PasswordHash")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("PhoneNumber")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<bool>("PhoneNumberConfirmed")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("boolean");
 
                 b.Property<string>("SecurityStamp")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<bool>("TwoFactorEnabled")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("boolean");
 
                 b.Property<string>("UserName")
                     .HasMaxLength(256)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("character varying(256)");
 
                 b.HasKey("Id");
 
@@ -559,19 +590,21 @@ partial class _20261218195512_BildirimKaydiEklendi
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
             {
-                b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("ClaimType")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ClaimValue")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("UserId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 
@@ -583,17 +616,17 @@ partial class _20261218195512_BildirimKaydiEklendi
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
             {
                 b.Property<string>("LoginProvider")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ProviderKey")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("ProviderDisplayName")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("UserId")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("LoginProvider", "ProviderKey");
 
@@ -605,10 +638,10 @@ partial class _20261218195512_BildirimKaydiEklendi
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
             {
                 b.Property<string>("UserId")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("RoleId")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("UserId", "RoleId");
 
@@ -620,16 +653,16 @@ partial class _20261218195512_BildirimKaydiEklendi
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
             {
                 b.Property<string>("UserId")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("LoginProvider")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Name")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.Property<string>("Value")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("text");
 
                 b.HasKey("UserId", "LoginProvider", "Name");
 

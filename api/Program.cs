@@ -13,7 +13,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IKullaniciServisi, KullaniciServisi>();
 
 builder.Services.AddDbContext<AppDbContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Varsayilan")));
+    o.UseNpgsql(builder.Configuration.GetConnectionString("Varsayilan")));
 
 builder.Services.AddIdentityCore<IdentityUser>(o =>
     {
