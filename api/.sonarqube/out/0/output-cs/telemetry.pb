@@ -1,0 +1,1 @@
+GR:C:\Users\bayra\ciftlik-takip-dotnet\api\Ciftlik.Api.csprojòCSharp15

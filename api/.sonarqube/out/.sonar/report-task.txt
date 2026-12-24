@@ -1,0 +1,6 @@
+projectKey=ciftlik-takip
+serverUrl=http://localhost:9000
+serverVersion=26.12.0.136340
+dashboardUrl=http://localhost:9000/dashboard?id=ciftlik-takip
+ceTaskId=1ece4afd-c294-4741-bc82-cd455c976ecf
+ceTaskUrl=http://localhost:9000/api/ce/task?id=1ece4afd-c294-4741-bc82-cd455c976ecf

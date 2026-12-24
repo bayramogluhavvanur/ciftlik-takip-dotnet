@@ -1,0 +1,96 @@
+{
+  "scannerProperties": [
+    {
+      "key": "sonar.scanner.app",
+      "value": "ScannerMSBuild"
+    },
+    {
+      "key": "sonar.scanner.appVersion",
+      "value": "12.2"
+    },
+    {
+      "key": "sonar.scanner.bootstrapStartTime",
+      "value": "1798096120000"
+    },
+    {
+      "key": "sonar.projectKey",
+      "value": "ciftlik-takip"
+    },
+    {
+      "key": "sonar.working.directory",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.sonarqube\\out\\.sonar"
+    },
+    {
+      "key": "sonar.projectBaseDir",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api"
+    },
+    {
+      "key": "sonar.pullrequest.cache.basepath",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api"
+    },
+    {
+      "key": "sonar.sources",
+      "value": ""
+    },
+    {
+      "key": "sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "sonar.modules",
+      "value": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.projectKey",
+      "value": "ciftlik-takip:BDF82C70-D3AA-436C-B5F4-6CDFB666395A"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.projectName",
+      "value": "Ciftlik.Api"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.projectBaseDir",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.working.directory",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.sonarqube\\out\\.sonar\\mod0"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.sourceEncoding",
+      "value": "utf-8"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.tests",
+      "value": ""
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.sources",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Controllers\\AuthController.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Controllers\\CrudController.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Controllers\\Kayitlar.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Data\\AppDbContext.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Data\\KullaniciServisi.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Migrations\\20261210080345_Baslangic.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Migrations\\20261210080345_Baslangic.Designer.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Migrations\\20261218195512_BildirimKaydiEklendi.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Migrations\\20261218195512_BildirimKaydiEklendi.Designer.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Migrations\\AppDbContextModelSnapshot.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Models\\Modeller.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Program.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Services\\HatirlatmaServisi.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Services\\MailServisi.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\Ciftlik.Api.GlobalUsings.g.cs,\"C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\.NETCoreApp,Version=v11.0.AssemblyAttributes.cs\",C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\Sentry.Attributes.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\Ciftlik.Api.AssemblyInfo.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\Ciftlik.Api.MvcApplicationPartsAssemblyInfo.cs,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\nuget.config,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\appsettings.Development.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\appsettings.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.dockerignore,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Ciftlik.Api.http,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\ciftlik.db,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Dockerfile,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\Properties\\launchSettings.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Ciftlik.Api.csproj.nuget.dgspec.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\project.assets.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\appsettings.Development.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\appsettings.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\Ciftlik.Api.deps.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\Ciftlik.Api.runtimeconfig.dev.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\Ciftlik.Api.runtimeconfig.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\Ciftlik.Api.staticwebassets.endpoints.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\Ciftlik.Api.staticwebassets.runtime.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\nuget.config,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\Ciftlik.Api.sourcelink.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\rbcswa.dswa.cache.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\rjsmcshtml.dswa.cache.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\rjsmrazor.dswa.cache.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\rpswa.dswa.cache.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\staticwebassets.build.endpoints.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\staticwebassets.build.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\staticwebassets.development.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\BuildHost-net472\\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\BuildHost-netcore\\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\bin\\Debug\\net11.0\\BuildHost-netcore\\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\HotReload\\browser-tools-key.private.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\HotReload\\browser-tools-key.public.json,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\HotReload\\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\HotReload\\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\HotReload\\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js,C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\obj\\Debug\\net11.0\\jsmodules\\jsmodules.build.manifest.json"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.cs.analyzer.projectOutPaths",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.sonarqube\\out\\0"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.cs.roslyn.reportFilePaths",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.sonarqube\\out\\0\\Issues.json"
+    },
+    {
+      "key": "BDF82C70-D3AA-436C-B5F4-6CDFB666395A.sonar.cs.scanner.telemetry",
+      "value": "C:\\Users\\bayra\\ciftlik-takip-dotnet\\api\\.sonarqube\\out\\0\\Telemetry.json"
+    },
+    {
+      "key": "sonar.token",
+      "value": "***"
+    },
+    {
+      "key": "sonar.host.url",
+      "value": "http://localhost:9000"
+    },
+    {
+      "key": "sonar.exclusions",
+      "value": "**/obj/**,**/bin/**"
+    }
+  ]
+}

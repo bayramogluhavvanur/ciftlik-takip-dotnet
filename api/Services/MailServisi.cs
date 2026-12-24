@@ -16,8 +16,11 @@ public class MailServisi(IConfiguration ayar, ILogger<MailServisi> logger)
 
         if (string.IsNullOrWhiteSpace(sunucu) || string.IsNullOrWhiteSpace(gonderen) || string.IsNullOrWhiteSpace(sifre))
         {
-            logger.LogInformation("[MAIL SIMULASYON] Kime: {Email} | Konu: {Konu} | Icerik: {Icerik}",
-                aliciEmail, konu, icerik);
+            if (logger.IsEnabled(LogLevel.Information))
+            {
+                logger.LogInformation("[MAIL SIMULASYON] Kime: {Email} | Konu: {Konu} | Icerik: {Icerik}",
+                    aliciEmail, konu, icerik);
+            }
             return;
         }
 

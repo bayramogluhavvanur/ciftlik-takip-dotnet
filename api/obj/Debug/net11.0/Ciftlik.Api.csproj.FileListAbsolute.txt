@@ -165,7 +165,6 @@ C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\jsmodules\jsmodules.bu
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\scopedcss\scopedcss.cache
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\scopedcss\bundle\Ciftlik.Api.styles.css
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\compressed\ok8ohtpspr-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\compressed\7nppeg8ctm-{0}-hjlwhetvts-hjlwhetvts.gz
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\compressed\na40vzjfir-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\compressed\9ealfq1h8p-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\staticwebassets.build.json
@@ -188,3 +187,4 @@ C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.Extensions.Logg
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\Sentry.Attributes.cs
 C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\MailKit.dll
 C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\MimeKit.Core.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\compressed\7nppeg8ctm-{0}-dnnb3fajir-dnnb3fajir.gz
