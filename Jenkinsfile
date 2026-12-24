@@ -15,8 +15,8 @@ pipeline {
         stage('2. Backend Derleme (.NET API)') {
             steps {
                 dir('api') {
-                    sh 'dotnet restore'
-                    sh 'dotnet build -c Release --no-restore'
+                    bat 'dotnet restore'
+                    bat 'dotnet build -c Release --no-restore'
                 }
             }
         }
@@ -24,16 +24,16 @@ pipeline {
         stage('3. Frontend Derleme (Angular)') {
             steps {
                 dir('web') {
-                    sh 'npm ci --legacy-peer-deps'
-                    sh 'npm run build'
+                    bat 'npm ci --legacy-peer-deps'
+                    bat 'npm run build'
                 }
             }
         }
 
         stage('4. Docker Build ve Yayınlama') {
             steps {
-                sh 'docker compose up -d --build'
-                sh 'docker compose ps'
+                bat 'docker compose up -d --build'
+                bat 'docker compose ps'
             }
         }
     }
