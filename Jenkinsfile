@@ -24,7 +24,7 @@ pipeline {
         stage('3. Frontend Derleme (Angular)') {
             steps {
                 dir('web') {
-                    sh 'npm ci --legacy-peer-deps'
+                    sh 'npm ci --legacy-peer-deps --fetch-retries=5 --fetch-timeout=600000 --maxsockets=3'
                     sh  'npm run build'
                 }
             }
