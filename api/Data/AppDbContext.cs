@@ -20,6 +20,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, IKullaniciServ
     public DbSet<Arac> Araclar => Set<Arac>();
     public DbSet<Bakim> Bakimlar => Set<Bakim>();
     public DbSet<Belge> Belgeler => Set<Belge>();
+    public DbSet<BildirimKaydi> BildirimKayitlari => Set<BildirimKaydi>();
 
     // Sorgu filtresi bu özelliği her sorguda güncel değeriyle okur.
     public string? MevcutSahipId => kullanici.SahipId;

@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210080345_Baslangic";
+    public override string LastMigrationId => "20261218195512_BildirimKaydiEklendi";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -168,6 +168,34 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("SahipId");
 
                 b.ToTable("Belgeler");
+            });
+
+        modelBuilder.Entity("Ciftlik.Api.Models.BildirimKaydi", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTime>("GonderimTarihi")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("KalanGunEsigi")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("KayitId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("SahipId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Tur")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("BildirimKayitlari");
             });
 
         modelBuilder.Entity("Ciftlik.Api.Models.Ekim", b =>

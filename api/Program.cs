@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Ciftlik.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseSentry();
@@ -47,6 +48,8 @@ if (!string.IsNullOrEmpty(redisBaglanti))
 else
     builder.Services.AddDistributedMemoryCache();
 builder.Services.AddControllers();
+builder.Services.AddScoped<MailServisi>();
+builder.Services.AddHostedService<HatirlatmaServisi>();
 
 var app = builder.Build();
 

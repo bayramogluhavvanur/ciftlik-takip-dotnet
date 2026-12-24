@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v11.0": {
       "Ciftlik.Api/1.0.0": {
         "dependencies": {
+          "MailKit": "5.1.1",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "11.0.1",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "11.0.1",
           "Microsoft.AspNetCore.OpenApi": "11.0.0",
@@ -27,6 +28,18 @@
             "assemblyVersion": "3.0.0.0",
             "fileVersion": "3.0.10.37104",
             "localPath": "Humanizer.dll"
+          }
+        }
+      },
+      "MailKit/5.1.1": {
+        "dependencies": {
+          "MimeKit.Core": "5.1.1"
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "assemblyVersion": "5.1.0.0",
+            "fileVersion": "5.1.1.0",
+            "localPath": "MailKit.dll"
           }
         }
       },
@@ -640,6 +653,15 @@
           }
         }
       },
+      "MimeKit.Core/5.1.1": {
+        "runtime": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "assemblyVersion": "5.1.0.0",
+            "fileVersion": "5.1.1.0",
+            "localPath": "MimeKit.Core.dll"
+          }
+        }
+      },
       "Mono.TextTemplating/3.0.0": {
         "dependencies": {
           "System.CodeDom": "6.0.0"
@@ -1031,6 +1053,13 @@
       "path": "humanizer.core/3.0.10",
       "hashPath": "humanizer.core.3.0.10.nupkg.sha512"
     },
+    "MailKit/5.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vcOmgTo5AFVOWpUt356YU+eUcg7s+3xecSgMDegLJaXeQ8L68QWxQFAS+kPNvDZddMjoGhWuWSPxlGDCDLsNrg==",
+      "path": "mailkit/5.1.1",
+      "hashPath": "mailkit.5.1.1.nupkg.sha512"
+    },
     "Microsoft.AspNetCore.Authentication.JwtBearer/11.0.1": {
       "type": "package",
       "serviceable": true,
@@ -1226,6 +1255,13 @@
       "sha512": "sha512-oNv2JtYXhpdJrX63nibx1JT3uCESOBQ1LAk7Dtz/sr0+laW0KRM6eKp4CZ3MHDR2siIkKsY8MmUkeP5DKkQQ5w==",
       "path": "microsoft.visualstudio.solutionpersistence/1.0.52",
       "hashPath": "microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512"
+    },
+    "MimeKit.Core/5.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qxMi1kECCCG07Z/Yogvc1TXRNTJvpDhV2j4blHmpm4Ddjsacj6iKqb6WopMBf14zOCpCjPWDi0GciAp8MCj9tw==",
+      "path": "mimekit.core/5.1.1",
+      "hashPath": "mimekit.core.5.1.1.nupkg.sha512"
     },
     "Mono.TextTemplating/3.0.0": {
       "type": "package",

@@ -186,3 +186,5 @@ C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.dll
 C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.AspNetCore.dll
 C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\Sentry.Extensions.Logging.dll
 C:\Users\bayra\ciftlik-takip-dotnet\api\obj\Debug\net11.0\Sentry.Attributes.cs
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\MailKit.dll
+C:\Users\bayra\ciftlik-takip-dotnet\api\bin\Debug\net11.0\MimeKit.Core.dll

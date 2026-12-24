@@ -127,3 +127,13 @@ public class Belge : IVarlik
     [Required] public string BelgeTuru { get; set; } = "";    // Muayene, Sigorta, Kasko
     public DateOnly BitisTarihi { get; set; }
 }
+
+public class BildirimKaydi
+{
+    public int Id { get; set; }
+    public string Tur { get; set; } = "";       // "Belge", "Asi", "Bakim"
+    public int KayitId { get; set; }
+    public string SahipId { get; set; } = "";
+    public int KalanGunEsigi { get; set; }      // 7 veya 1 gibi
+    public DateTime GonderimTarihi { get; set; } = DateTime.UtcNow;
+}
