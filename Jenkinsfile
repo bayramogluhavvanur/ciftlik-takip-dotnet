@@ -12,27 +12,15 @@ pipeline {
             }
         }
 
-        stage('2. Backend Derleme (.NET API)') {
+        stage('2. Backend ve Frontend Derleme (Docker)') {
             steps {
-                dir('api') {
-                    sh 'dotnet restore'
-                    sh 'dotnet build -c Release --no-restore'
-                }
+                sh 'docker compose build'
             }
         }
 
-        stage('3. Frontend Derleme (Angular)') {
+        stage('3. Yayınlama (Deploy)') {
             steps {
-                dir('web') {
-                    sh 'npm ci --legacy-peer-deps --fetch-retries=5 --fetch-timeout=600000 --maxsockets=3'
-                    sh  'npm run build'
-                }
-            }
-        }
-
-        stage('4. Docker Build ve Yayınlama') {
-            steps {
-                sh 'docker compose up -d --build'
+                sh 'docker compose up -d'
                 sh 'docker compose ps'
             }
         }
