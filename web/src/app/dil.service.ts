@@ -227,7 +227,11 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'toast.basarili': 'Başarılı',
         'toast.silindi': 'Silindi',
         'toast.kaydedildi': 'Kayıt kaydedildi.',
-        'toast.kayitSilindi': 'Kayıt silindi.'
+        'toast.kayitSilindi': 'Kayıt silindi.',
+        'TAKVIM.HASAT': 'Hasat',
+        'TAKVIM.ISLEM': 'Tarla İşlemi',
+        'bildirim.hasat': 'hasadı',
+        'bildirim.islem': 'tarla işlemi'
     },
     en: {
         'MENU.TARLA_YONETIMI': 'Field Management',
@@ -456,7 +460,11 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'toast.basarili': 'Success',
         'toast.silindi': 'Deleted',
         'toast.kaydedildi': 'Record saved.',
-        'toast.kayitSilindi': 'Record deleted.'
+        'toast.kayitSilindi': 'Record deleted.',
+        'TAKVIM.HASAT': 'Harvest',
+        'TAKVIM.ISLEM': 'Field Operation',
+        'bildirim.hasat': 'harvest',
+        'bildirim.islem': 'field operation'
     }
 };
 

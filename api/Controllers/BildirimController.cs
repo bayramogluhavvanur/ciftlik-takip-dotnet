@@ -108,6 +108,35 @@ public class BildirimController(AppDbContext db) : ControllerBase
             ))
             .ToListAsync();
 
-        return Ok(belgeler.Concat(asilar).Concat(bakimlar).OrderBy(x => x.Tarih).ToList());
+        var hasatlar = await db.Hasatlar
+     .Where(h => h.BicimTarihi >= baslangic && h.BicimTarihi <= bitis)
+     .Select(h => new BildirimOgesi(
+         h.UrunTuru,
+         h.BalyaSayisi + " balya",
+         h.BicimTarihi,
+         "hasat",
+         "/hasatlar"
+     ))
+     .ToListAsync();
+
+        var islemler = await db.TarlaIslemleri
+            .Include(i => i.Tarla)
+            .Where(i => i.Tarih >= baslangic && i.Tarih <= bitis)
+            .Select(i => new BildirimOgesi(
+                i.IslemTuru,
+                i.Tarla != null ? i.Tarla.Isim : "Tarla",
+                i.Tarih,
+                "islem",
+                "/tarla-islemleri"
+            ))
+            .ToListAsync();
+
+        return Ok(belgeler
+            .Concat(asilar)
+            .Concat(bakimlar)
+            .Concat(hasatlar)
+            .Concat(islemler)
+            .OrderBy(x => x.Tarih)
+            .ToList());
     }
 }

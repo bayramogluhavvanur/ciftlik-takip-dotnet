@@ -56,6 +56,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+    volumes:
+      - ./uploads:/data/profil-fotolari
 
   web:
     build: ./web

@@ -22,6 +22,7 @@ public class AuthController(
     public record ProfilGuncelleIstegi(string Email, string Telefon);
     public record SifremiUnuttumIstegi(string Email);
     public record SifreSifirlaIstegi(string Email, string Token, string YeniSifre);
+    public record SifreDegistirIstegi(string MevcutSifre, string YeniSifre);
 
     [EnableRateLimiting("auth")]
     [HttpPost("kayit")]
@@ -103,6 +104,22 @@ public class AuthController(
 
         return Ok(new { mesaj = "Profil güncellendi." });
     }
+    [Authorize]
+    [HttpPost("sifre-degistir")]
+    public async Task<IActionResult> SifreDegistir(SifreDegistirIstegi istek)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is null) return Unauthorized();
+
+        var kullanici = await kullanicilar.FindByIdAsync(userId);
+        if (kullanici is null) return NotFound();
+
+        var sonuc = await kullanicilar.ChangePasswordAsync(kullanici, istek.MevcutSifre, istek.YeniSifre);
+        if (!sonuc.Succeeded)
+            return BadRequest(new { hatalar = sonuc.Errors.Select(e => e.Description) });
+
+        return Ok(new { mesaj = "Şifre başarıyla değiştirildi." });
+    }
 
     [HttpPost("sifremi-unuttum")]
     public async Task<IActionResult> SifremiUnuttum(SifremiUnuttumIstegi istek)
@@ -138,5 +155,75 @@ public class AuthController(
             return BadRequest(new { hatalar = sonuc.Errors.Select(e => e.Description) });
 
         return Ok(new { mesaj = "Şifre başarıyla güncellendi." });
+    }
+    private static readonly string FotoKlasoru = "/data/profil-fotolari";
+    private static readonly string[] IzinliUzantilar = [".jpg", ".jpeg", ".png", ".webp"];
+
+    [Authorize]
+    [HttpPost("profil-foto")]
+    public async Task<IActionResult> ProfilFotoYukle(IFormFile dosya)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is null) return Unauthorized();
+
+        if (dosya is null || dosya.Length == 0)
+            return BadRequest(new { mesaj = "Dosya seçilmedi." });
+
+        if (dosya.Length > 2 * 1024 * 1024)
+            return BadRequest(new { mesaj = "Fotoğraf en fazla 2 MB olabilir." });
+
+        var uzanti = Path.GetExtension(dosya.FileName).ToLowerInvariant();
+        if (!IzinliUzantilar.Contains(uzanti))
+            return BadRequest(new { mesaj = "Sadece JPG, PNG veya WEBP yüklenebilir." });
+
+        Directory.CreateDirectory(FotoKlasoru);
+
+        foreach (var eski in Directory.GetFiles(FotoKlasoru, $"{userId}.*"))
+            System.IO.File.Delete(eski);
+
+        var hedef = Path.Combine(FotoKlasoru, $"{userId}{uzanti}");
+        await using var stream = new FileStream(hedef, FileMode.Create);
+        await dosya.CopyToAsync(stream);
+
+        return Ok(new { mesaj = "Profil fotoğrafı güncellendi." });
+    }
+
+    [Authorize]
+    [HttpGet("profil-foto")]
+    public IActionResult ProfilFotoGetir()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is null) return Unauthorized();
+
+        if (!Directory.Exists(FotoKlasoru)) return NotFound();
+
+        var dosya = Directory.GetFiles(FotoKlasoru, $"{userId}.*").FirstOrDefault();
+        if (dosya is null) return NotFound();
+
+        var uzanti = Path.GetExtension(dosya).ToLowerInvariant();
+        var contentType = uzanti switch
+        {
+            ".png" => "image/png",
+            ".webp" => "image/webp",
+            _ => "image/jpeg"
+        };
+
+        return PhysicalFile(dosya, contentType);
+    }
+
+    [Authorize]
+    [HttpDelete("profil-foto")]
+    public IActionResult ProfilFotoSil()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is null) return Unauthorized();
+
+        if (Directory.Exists(FotoKlasoru))
+        {
+            foreach (var eski in Directory.GetFiles(FotoKlasoru, $"{userId}.*"))
+                System.IO.File.Delete(eski);
+        }
+
+        return Ok(new { mesaj = "Profil fotoğrafı silindi." });
     }
 }

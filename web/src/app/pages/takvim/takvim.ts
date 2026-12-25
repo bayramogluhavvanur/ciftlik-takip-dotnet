@@ -11,7 +11,7 @@ interface TakvimOlayi {
     baslik: string;
     altBilgi: string;
     tarih: string;
-    tur: 'belge' | 'asi' | 'bakim';
+    tur: 'belge' | 'asi' | 'bakim' | 'hasat' | 'islem';
     route: string;
 }
 
@@ -41,6 +41,8 @@ interface TakvimHucresi {
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> {{ 'TAKVIM.BELGE' | cevir }}</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> {{ 'TAKVIM.ASI' | cevir }}</span>
                 <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> {{ 'TAKVIM.BAKIM' | cevir }}</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> {{ 'TAKVIM.HASAT' | cevir }}</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> {{ 'TAKVIM.ISLEM' | cevir }}</span>
             </div>
 
             <div class="grid grid-cols-7 gap-1 text-center font-semibold text-sm text-muted-color mb-2">
@@ -62,19 +64,12 @@ interface TakvimHucresi {
                                 'bg-primary/5': h.bugunMu
                             }"
                         >
-                            <span
-                                class="text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full"
-                                [ngClass]="{ 'bg-primary text-primary-contrast': h.bugunMu }"
-                            >
+                            <span class="text-sm font-medium w-6 h-6 flex items-center justify-center rounded-full" [ngClass]="{ 'bg-primary text-primary-contrast': h.bugunMu }">
                                 {{ h.gun }}
                             </span>
 
                             @for (o of h.olaylar.slice(0, 2); track o.baslik + o.tarih) {
-                                <div
-                                    class="text-[11px] px-1.5 py-0.5 rounded truncate text-white"
-                                    [ngClass]="renkSinifi(o.tur)"
-                                    [title]="o.baslik + ' - ' + o.altBilgi"
-                                >
+                                <div class="text-[11px] px-1.5 py-0.5 rounded truncate text-white" [ngClass]="renkSinifi(o.tur)" [title]="o.baslik + ' - ' + o.altBilgi">
                                     {{ o.baslik }}
                                 </div>
                             }
@@ -95,11 +90,7 @@ interface TakvimHucresi {
                 } @else {
                     <div class="flex flex-col gap-2">
                         @for (o of seciliGunOlaylari(); track o.baslik + o.altBilgi) {
-                            <button
-                                type="button"
-                                (click)="router.navigate([o.route])"
-                                class="w-full text-left p-3 rounded border border-surface hover:bg-emphasis flex items-center justify-between gap-3 cursor-pointer bg-transparent"
-                            >
+                            <button type="button" (click)="router.navigate([o.route])" class="w-full text-left p-3 rounded border border-surface hover:bg-emphasis flex items-center justify-between gap-3 cursor-pointer bg-transparent">
                                 <div class="flex items-center gap-3">
                                     <span class="w-3 h-3 rounded-full shrink-0" [ngClass]="renkSinifi(o.tur)"></span>
                                     <div>
@@ -163,21 +154,17 @@ export class Takvim implements OnInit {
         return liste;
     });
 
-    seciliGunOlaylari = computed(() =>
-        this.olaylar().filter((o) => o.tarih === this.seciliTarih())
-    );
+    seciliGunOlaylari = computed(() => this.olaylar().filter((o) => o.tarih === this.seciliTarih()));
 
     ngOnInit() {
         this.yukle();
     }
 
     yukle() {
-        this.http
-            .get<TakvimOlayi[]>(`${environment.apiUrl}/bildirimler/takvim?yil=${this.yil()}&ay=${this.ay()}`)
-            .subscribe({
-                next: (veri) => this.olaylar.set(veri ?? []),
-                error: () => this.olaylar.set([])
-            });
+        this.http.get<TakvimOlayi[]>(`${environment.apiUrl}/bildirimler/takvim?yil=${this.yil()}&ay=${this.ay()}`).subscribe({
+            next: (veri) => this.olaylar.set(veri ?? []),
+            error: () => this.olaylar.set([])
+        });
     }
 
     ayDegistir(fark: number) {
@@ -205,7 +192,9 @@ export class Takvim implements OnInit {
     renkSinifi(tur: string) {
         if (tur === 'belge') return 'bg-amber-500';
         if (tur === 'asi') return 'bg-emerald-500';
-        return 'bg-blue-500';
+        if (tur === 'bakim') return 'bg-blue-500';
+        if (tur === 'hasat') return 'bg-purple-500';
+         return 'bg-teal-500';
     }
 
     private formatTarih(y: number, a: number, g: number) {

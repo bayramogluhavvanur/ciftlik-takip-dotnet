@@ -17,8 +17,18 @@ pipeline {
                 sh 'docker compose build'
             }
         }
+        stage('3. API Testleri (xUnit)') {
+            steps {
+              sh ''' docker run --rm --network ciftlik-takip-dotnet_default \
+                 -v "$PWD":/src -w /src \
+                 -e ConnectionStrings__DefaultConnection="Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=$POSTGRES_PASSWORD" \
+                 mcr.microsoft.com/dotnet/sdk:11.0 \
+                 dotnet test tests-api
+        '''
+    }
+}
 
-        stage('3. Yayınlama (Deploy)') {
+        stage('4. Yayınlama (Deploy)') {
             steps {
                 sh 'docker compose up -d'
                 sh 'docker compose ps'

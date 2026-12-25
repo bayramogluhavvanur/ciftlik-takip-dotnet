@@ -41,6 +41,24 @@ export class AuthService {
     sifreSifirla(veri: { email: string; token: string; yeniSifre: string }) {
         return this.http.post<{ mesaj: string }>(`${environment.apiUrl}/auth/sifre-sifirla`, veri);
     }
+    sifreDegistir(veri: { mevcutSifre: string; yeniSifre: string }) {
+        return this.http.post<{ mesaj: string }>(`${environment.apiUrl}/auth/sifre-degistir`, veri);
+    }
+    profilFotoGetir() {
+        return this.http.get(`${environment.apiUrl}/auth/profil-foto`, {
+            responseType: 'blob'
+        });
+    }
+
+    profilFotoYukle(dosya: File) {
+        const formData = new FormData();
+        formData.append('dosya', dosya);
+        return this.http.post<{ mesaj: string }>(`${environment.apiUrl}/auth/profil-foto`, formData);
+    }
+
+    profilFotoSil() {
+        return this.http.delete<{ mesaj: string }>(`${environment.apiUrl}/auth/profil-foto`);
+    }
 
     cikis() {
         localStorage.removeItem(this.anahtar);
