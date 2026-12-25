@@ -23,7 +23,8 @@ public class IzolasyonTestleri(WebApplicationFactory<Program> factory)
         };
 
         var yanit = await _client.PostAsJsonAsync("/api/auth/kayit", istek);
-        yanit.EnsureSuccessStatusCode();
+        var kayitGovde = await yanit.Content.ReadAsStringAsync();
+        Assert.True(yanit.IsSuccessStatusCode, $"{yanit.StatusCode}: {kayitGovde}");
 
         var json = await yanit.Content.ReadFromJsonAsync<JsonElement>();
         return json.GetProperty("token").GetString()!;

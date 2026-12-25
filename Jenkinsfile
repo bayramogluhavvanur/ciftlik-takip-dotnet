@@ -27,6 +27,7 @@ pipeline {
                             --network ciftlik-takip-dotnet_default \
                             -e ConnectionStrings__Varsayilan="Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=$PG_SIFRE" \
                             -e ConnectionStrings__Redis="redis:6379" \
+                            -e Jwt__Key="ci-test-icin-en-az-32-karakterlik-anahtar-12345" \
                             mcr.microsoft.com/dotnet/sdk:11.0 \
                             dotnet test tests-api
                     '''
