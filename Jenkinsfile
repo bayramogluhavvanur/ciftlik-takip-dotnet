@@ -25,7 +25,8 @@ pipeline {
                             --volumes-from jenkins \
                             -w "$PWD" \
                             --network ciftlik-takip-dotnet_default \
-                            -e ConnectionStrings__DefaultConnection="Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=$PG_SIFRE" \
+                            -e ConnectionStrings__Varsayilan="Host=postgres;Port=5432;Database=ciftlik;Username=ciftlik;Password=$PG_SIFRE" \
+                            -e ConnectionStrings__Redis="redis:6379" \
                             mcr.microsoft.com/dotnet/sdk:11.0 \
                             dotnet test tests-api
                     '''
