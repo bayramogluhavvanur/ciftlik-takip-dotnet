@@ -159,10 +159,3 @@ Kök dizindeki `Jenkinsfile` dosyası dört adımdan oluşur *(Jenkins Credentia
 4. **Yayınlama (`docker compose up -d` ve `docker compose ps`)**
 
 ---
-
-## Geliştirme Planı (İleriki Adımlar)
-
-- `HatirlatmaServisi` için SMS / Telegram bildirim kanalı entegrasyonu
-- Günlük yedeklerin sunucu dışına (bulut depolama) otomatik kopyalanması
-- Canlı sunucuda (VPS) alan adı, HTTPS (SSL) ve gerçek SMTP yapılandırması
-- GitHub vitrini için uygulama ekran görüntüleri (`Dashboard`, `Takvim`, `Profil`)
