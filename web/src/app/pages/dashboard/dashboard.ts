@@ -1,18 +1,25 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { forkJoin } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 import { ButtonModule } from 'primeng/button';
+import { ChartModule } from 'primeng/chart';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { ApiService } from '../../api.service';
+import { DilService } from '../../dil.service';
 import { CevirPipe } from '../../cevir.pipe';
 import { Arac, Asi, Belge, Ekim, Hayvan, Tarla } from '../../models';
 import { tarihYaz } from '../../tarih';
 
+interface BakimOzet { tarih: string; fiyat: number; }
+interface YemOzet { islem: string; tarih: string; toplamFiyat?: number | null; }
+interface IlacOzet { tarih: string; fiyat: number; }
+interface HasatOzet { urunTuru: string; balyaSayisi: number; }
+
 @Component({
     selector: 'app-dashboard',
     standalone: true,
-    imports: [RouterLink, TableModule, TagModule, ButtonModule, CevirPipe],
+    imports: [RouterLink, TableModule, TagModule, ButtonModule, ChartModule, CevirPipe],
     template: `
         <div class="grid grid-cols-12 gap-6">
             <div class="col-span-12 md:col-span-6 xl:col-span-3">
@@ -79,6 +86,30 @@ import { tarihYaz } from '../../tarih';
                 </div>
             </div>
 
+            <div class="col-span-12 xl:col-span-8">
+                <div class="card">
+                    <h3 class="text-lg font-semibold mb-4">{{ dil.dil() === 'en' ? 'Monthly Expenses (Last 6 Months)' : 'Aylık Giderler (Son 6 Ay)' }}</h3>
+                    <div class="h-72">
+                        <p-chart type="bar" [data]="giderGrafikVerisi()" [options]="grafikAyarlari" height="100%" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12 xl:col-span-4">
+                <div class="card">
+                    <h3 class="text-lg font-semibold mb-4">{{ dil.dil() === 'en' ? 'Harvest Summary (Bales)' : 'Hasat Özeti (Balya)' }}</h3>
+                    @if (hasatlar().length === 0) {
+                        <div class="h-72 flex items-center justify-center text-muted-color text-sm">
+                            {{ dil.dil() === 'en' ? 'No harvest records yet.' : 'Henüz hasat kaydı yok.' }}
+                        </div>
+                    } @else {
+                        <div class="h-72">
+                            <p-chart type="doughnut" [data]="hasatGrafikVerisi()" [options]="halkaAyarlari" height="100%" />
+                        </div>
+                    }
+                </div>
+            </div>
+
             <div class="col-span-12 xl:col-span-6">
                 <div class="card">
                     <div class="flex items-center justify-between mb-4">
@@ -129,7 +160,7 @@ import { tarihYaz } from '../../tarih';
                                 <td class="font-medium">{{ a.hayvan?.kupeNo || a.hayvan?.isim || '-' }}</td>
                                 <td>{{ a.asiAdi }}</td>
                                 <td>{{ tarihYaz(a.tarih) }}</td>
-                                <td><p-tag [value]="a.durum" severity="warn" /></td>
+                                <td><p-tag [value]="('durum.' + a.durum) | cevir" severity="warn" /></td>
                             </tr>
                         </ng-template>
                         <ng-template #emptymessage>
@@ -143,6 +174,7 @@ import { tarihYaz } from '../../tarih';
 })
 export class Dashboard implements OnInit {
     private api = inject(ApiService);
+    dil = inject(DilService);
     readonly tarihYaz = tarihYaz;
 
     tarlalar = signal<Tarla[]>([]);
@@ -151,6 +183,23 @@ export class Dashboard implements OnInit {
     asilar = signal<Asi[]>([]);
     belgeler = signal<Belge[]>([]);
     araclar = signal<Arac[]>([]);
+    bakimlar = signal<BakimOzet[]>([]);
+    yemler = signal<YemOzet[]>([]);
+    ilaclar = signal<IlacOzet[]>([]);
+    hasatlar = signal<HasatOzet[]>([]);
+
+    readonly grafikAyarlari = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: { y: { beginAtZero: true } }
+    };
+
+    readonly halkaAyarlari = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+    };
 
     toplamDonum = computed(() =>
         this.tarlalar().reduce((t, x) => t + (x.donum ?? 0), 0)
@@ -181,6 +230,64 @@ export class Dashboard implements OnInit {
             .sort((a, b) => a.kalan - b.kalan);
     });
 
+    giderGrafikVerisi = computed(() => {
+        const locale = this.dil.dil() === 'en' ? 'en-US' : 'tr-TR';
+        const ayFmt = new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit' });
+        const bugun = new Date();
+
+        const aylar = Array.from({ length: 6 }, (_, i) => {
+            const d = new Date(bugun.getFullYear(), bugun.getMonth() - (5 - i), 1);
+            const anahtar = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            return { anahtar, etiket: ayFmt.format(d) };
+        });
+
+        const topla = (liste: { tarih: string; tutar: number }[], ay: string) =>
+            liste.filter(x => x.tarih?.startsWith(ay)).reduce((t, x) => t + x.tutar, 0);
+
+        const yemVerisi = this.yemler().map(y => ({ tarih: y.tarih, tutar: Number(y.toplamFiyat ?? 0) }));
+        const ilacVerisi = this.ilaclar().map(i => ({ tarih: i.tarih, tutar: Number(i.fiyat ?? 0) }));
+        const bakimVerisi = this.bakimlar().map(b => ({ tarih: b.tarih, tutar: Number(b.fiyat ?? 0) }));
+
+        return {
+            labels: aylar.map(a => a.etiket),
+            datasets: [
+                {
+                    label: this.dil.dil() === 'en' ? 'Feed' : 'Yem',
+                    backgroundColor: '#22c55e',
+                    data: aylar.map(a => topla(yemVerisi, a.anahtar))
+                },
+                {
+                    label: this.dil.dil() === 'en' ? 'Medicine' : 'İlaç',
+                    backgroundColor: '#f97316',
+                    data: aylar.map(a => topla(ilacVerisi, a.anahtar))
+                },
+                {
+                    label: this.dil.dil() === 'en' ? 'Maintenance' : 'Bakım',
+                    backgroundColor: '#3b82f6',
+                    data: aylar.map(a => topla(bakimVerisi, a.anahtar))
+                }
+            ]
+        };
+    });
+
+    hasatGrafikVerisi = computed(() => {
+        const grup = new Map<string, number>();
+        for (const h of this.hasatlar()) {
+            const tur = h.urunTuru || '-';
+            grup.set(tur, (grup.get(tur) ?? 0) + Number(h.balyaSayisi ?? 0));
+        }
+
+        return {
+            labels: Array.from(grup.keys()),
+            datasets: [
+                {
+                    data: Array.from(grup.values()),
+                    backgroundColor: ['#22c55e', '#eab308', '#3b82f6', '#f97316', '#a855f7']
+                }
+            ]
+        };
+    });
+
     ngOnInit() {
         forkJoin({
             tarlalar: this.api.listele<Tarla>('tarlalar'),
@@ -188,7 +295,11 @@ export class Dashboard implements OnInit {
             hayvanlar: this.api.listele<Hayvan>('hayvanlar'),
             asilar: this.api.listele<Asi>('asilar'),
             belgeler: this.api.listele<Belge>('belgeler'),
-            araclar: this.api.listele<Arac>('araclar')
+            araclar: this.api.listele<Arac>('araclar'),
+            bakimlar: this.api.listele<BakimOzet>('bakimlar').pipe(catchError(() => of([]))),
+            yemler: this.api.listele<YemOzet>('yemkayitlari').pipe(catchError(() => of([]))),
+            ilaclar: this.api.listele<IlacOzet>('ilaclar').pipe(catchError(() => of([]))),
+            hasatlar: this.api.listele<HasatOzet>('hasatlar').pipe(catchError(() => of([])))
         }).subscribe(veri => {
             this.tarlalar.set(veri.tarlalar);
             this.ekimler.set(veri.ekimler);
@@ -196,6 +307,10 @@ export class Dashboard implements OnInit {
             this.asilar.set(veri.asilar);
             this.belgeler.set(veri.belgeler);
             this.araclar.set(veri.araclar);
+            this.bakimlar.set(veri.bakimlar);
+            this.yemler.set(veri.yemler);
+            this.ilaclar.set(veri.ilaclar);
+            this.hasatlar.set(veri.hasatlar);
         });
     }
 }

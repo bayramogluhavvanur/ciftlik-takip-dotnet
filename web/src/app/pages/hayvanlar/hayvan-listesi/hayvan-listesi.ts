@@ -13,6 +13,8 @@ import { ApiService } from '../../../api.service';
 import { Hayvan } from '../../../models';
 import { tarihYaz } from '../../../tarih';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
+import { csvIndir } from '../../../csv';
 
 @Component({
     selector: 'app-hayvan-listesi',
@@ -26,7 +28,7 @@ export class HayvanListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly tarihYaz = tarihYaz;
     readonly cinsiyetler = [{ label: 'Dişi', value: 'disi' }, { label: 'Erkek', value: 'erkek' }];
     readonly durumlar = ['Sürüde', 'Satıldı', 'Öldü'];
@@ -92,10 +94,10 @@ export class HayvanListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Hayvan kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
@@ -110,4 +112,17 @@ export class HayvanListesi implements OnInit {
             accept: () => this.api.sil('hayvanlar', h.id).subscribe(() => this.yukle())
         });
     }
+
+    disaAktar() {
+    const basliklar = ['Küpe No', 'İsim', 'Cins', 'Cinsiyet', 'Doğum Tarihi', 'Durum'];
+    const satirlar = this.hayvanlar().map((h) => [
+        h.kupeNo,
+        h.isim,
+        h.cins,
+        h.cinsiyet,
+        h.dogumTarihi,
+        h.durum
+    ]);
+    csvIndir('hayvanlar.csv', basliklar, satirlar);
+}
 }

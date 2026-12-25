@@ -15,6 +15,8 @@ import { ApiService } from '../../../api.service';
 import { Hayvan, YemKaydi } from '../../../models';
 import { CevirPipe } from '../../../cevir.pipe';
 import { tarihYaz } from '../../../tarih';
+import { DilService } from '../../../dil.service';
+import { csvIndir } from '../../../csv';
 
 @Component({
     selector: 'app-yem-listesi',
@@ -28,7 +30,7 @@ export class YemListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly tarihYaz = tarihYaz;
     readonly islemler = ['Alındı', 'Verildi'];
 
@@ -97,10 +99,10 @@ export class YemListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Yem kaydı eklendi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
@@ -114,5 +116,19 @@ export class YemListesi implements OnInit {
             acceptButtonStyleClass: 'p-button-danger',
             accept: () => this.api.sil('yemkayitlari', y.id).subscribe(() => this.yukle())
         });
+    }
+    disaAktar() {
+        const basliklar = ['ID', 'İşlem', 'Tarih', 'Yem Türü', 'Miktar (kg)', 'Toplam Fiyat', 'Hayvan', 'Notlar'];
+        const satirlar = this.yemler().map(y => [
+            y.id,
+            y.islem,
+            y.tarih,
+            y.yemTuru,
+            y.miktarKg,
+            y.toplamFiyat,
+            y.hayvanId ? `${y.hayvanId}` : '-',
+            y.notlar || '-'
+        ]);
+        csvIndir('yemler.csv', basliklar, satirlar);
     }
 }

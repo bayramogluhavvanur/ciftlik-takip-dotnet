@@ -13,6 +13,7 @@ import { ApiService } from '../../../api.service';
 import { Ekim, Tarla } from '../../../models';
 import { tarihYaz } from '../../../tarih';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
 
 @Component({
     selector: 'app-ekim-listesi',
@@ -37,7 +38,7 @@ export class EkimListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly urunler = ['Buğday(çeşidi sonradan yazılacak)', 'Yulaf', 'Arpa', 'Yonca', 'Diğer'];
     readonly tarihYaz = tarihYaz;
 
@@ -120,11 +121,11 @@ export class EkimListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Ekim kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
             error: () => {
-                this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt sırasında bir hata oluştu.' });
+                this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') });
             }
         });
     }
@@ -139,7 +140,7 @@ export class EkimListesi implements OnInit {
             acceptButtonStyleClass: 'p-button-danger',
             accept: () => {
                 this.api.sil('ekimler', e.id).subscribe(() => {
-                    this.mesaj.add({ severity: 'info', summary: 'Silindi', detail: 'Ekim kaydı silindi.' });
+                   this.mesaj.add({ severity: 'info', summary: this.dil.cevir('toast.silindi'), detail: this.dil.cevir('toast.kayitSilindi') });
                     this.yukle();
                 });
             }

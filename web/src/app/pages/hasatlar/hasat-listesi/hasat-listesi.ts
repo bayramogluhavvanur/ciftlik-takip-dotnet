@@ -13,6 +13,8 @@ import { ApiService } from '../../../api.service';
 import { Ekim, Hasat } from '../../../models';
 import { tarihYaz } from '../../../tarih';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
+import { csvIndir } from '../../../csv';
 
 @Component({
     selector: 'app-hasat-listesi',
@@ -26,7 +28,7 @@ export class HasatListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly urunTurleri = ['Ot', 'Saman', 'Yonca', 'Arpa', 'Buğday'];
     readonly tarihYaz = tarihYaz;
 
@@ -91,10 +93,10 @@ export class HasatListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Hasat kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
@@ -108,5 +110,16 @@ export class HasatListesi implements OnInit {
             acceptButtonStyleClass: 'p-button-danger',
             accept: () => this.api.sil('hasatlar', h.id).subscribe(() => this.yukle())
         });
+    }
+    disaAktar() {
+        const basliklar = ['ID', 'Ekim', 'Bicim Tarihi', 'Ürün Türü', 'Balya Sayısı'];
+        const satirlar = this.hasatlar().map(h => [
+            h.id,
+            h.ekim ? `${h.ekim.tarla?.isim ?? ''} - ${h.ekim.urun} (${tarihYaz(h.ekim.ekimTarihi)})` : '-',
+            h.bicimTarihi,
+            h.urunTuru,
+            h.balyaSayisi
+        ]);
+        csvIndir('hasatlar.csv', basliklar, satirlar);
     }
 }

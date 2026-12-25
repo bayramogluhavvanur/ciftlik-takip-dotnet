@@ -13,6 +13,7 @@ import { ApiService } from '../../../api.service';
 import { Tarla, TarlaIslemi } from '../../../models';
 import { CevirPipe } from '../../../cevir.pipe';
 import { tarihYaz } from '../../../tarih';
+import { DilService } from '../../../dil.service';
 
 
 @Component({
@@ -27,7 +28,7 @@ export class TarlaIslemiListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly islemTurleri = ['Gübreleme', 'İlaçlama', 'Sürme', 'Sulama', 'Diğer'];
     readonly tarihYaz = tarihYaz;
 
@@ -93,10 +94,10 @@ export class TarlaIslemiListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'İşlem kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 

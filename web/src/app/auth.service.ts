@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs';
 import { API_URL } from './config';
+import { environment } from '../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -26,19 +27,19 @@ export class AuthService {
     }
 
     profilGetir() {
-        return this.http.get<{ kullaniciAdi: string; email: string; telefon: string }>('http://localhost:5080/api/auth/profil');
+        return this.http.get<{ kullaniciAdi: string; email: string; telefon: string }>(`${environment.apiUrl}/auth/profil`);
     }
 
     profilGuncelle(veri: { email: string; telefon: string }) {
-        return this.http.put<{ mesaj: string }>('http://localhost:5080/api/auth/profil', veri);
+        return this.http.put<{ mesaj: string }>(`${environment.apiUrl}/auth/profil`, veri);
     }
 
     sifremiUnuttum(email: string) {
-        return this.http.post<{ mesaj: string }>('http://localhost:5080/api/auth/sifremi-unuttum', { email });
+        return this.http.post<{ mesaj: string }>(`${environment.apiUrl}/auth/sifremi-unuttum`, { email });
     }
 
     sifreSifirla(veri: { email: string; token: string; yeniSifre: string }) {
-        return this.http.post<{ mesaj: string }>('http://localhost:5080/api/auth/sifre-sifirla', veri);
+        return this.http.post<{ mesaj: string }>(`${environment.apiUrl}/auth/sifre-sifirla`, veri);
     }
 
     cikis() {

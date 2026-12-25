@@ -4,7 +4,10 @@
 <div class="card">
     <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
         <h2 class="text-2xl font-semibold m-0">{{ 'ASI.BASLIK' | cevir }}</h2>
-        <p-button [label]="'ASI.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+        <div class="flex items-center gap-2">
+            <p-button [label]="'ASI.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+            <p-button label="CSV İndir" icon="pi pi-download" severity="secondary" [outlined]="true" (onClick)="disaAktar()" />
+        </div>
     </div>
 
     <p-table [value]="asilar()" [loading]="yukleniyor()" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '45rem' }">
@@ -22,7 +25,7 @@
             <tr>
                 <td class="font-medium">{{ a.hayvan?.kupeNo || a.hayvan?.isim || '-' }}</td>
                 <td>{{ a.asiAdi }}</td>
-                <td><p-tag [value]="a.durum" [severity]="a.durum === 'Oldu' ? 'success' : 'warn'" /></td>
+                <td><p-tag [value]="('durum.' + a.durum) | cevir" [severity]="a.durum === 'Oldu' ? 'success' : 'warn'" /></td>
                 <td>{{ tarihYaz(a.tarih) }}</td>
                 <td>{{ tarihYaz(a.sonrakiAsiTarihi) || '-' }}</td>
                 <td class="text-right">

@@ -6,7 +6,7 @@
         <h2 class="text-2xl font-semibold m-0">{{ 'HAYVAN.BASLIK' | cevir }}</h2>
         <div class="flex items-center gap-2">
             <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')" [placeholder]="'HAYVAN.ARA' | cevir" />
-            <p-button [label]="'HAYVAN.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+            <p-button [label]="'HAYVAN.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" /><p-button label="CSV İndir" icon="pi pi-download" severity="secondary" [outlined]="true" (onClick)="disaAktar()" />
         </div>
     </div>
 
@@ -29,7 +29,7 @@
                 <td>{{ h.cins ?? '-' }}</td>
                 <td>{{ (h.cinsiyet === 'disi' ? 'HAYVAN.DISI' : 'HAYVAN.ERKEK') | cevir }}</td>
                 <td>{{ tarihYaz(h.dogumTarihi) || '-' }}</td>
-                <td><p-tag [value]="h.durum" [severity]="h.durum === 'Sürüde' ? 'success' : (h.durum === 'Satıldı' ? 'info' : 'danger')" /></td>
+                <td><p-tag [value]="('durum.' + h.durum) | cevir" [severity]="h.durum === 'Sürüde' ? 'success' : (h.durum === 'Satıldı' ? 'info' : 'danger')" /></td>
                 <td class="text-right">
                     <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="info" (onClick)="duzenle(h)" />
                     <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger" (onClick)="sil(h)" />

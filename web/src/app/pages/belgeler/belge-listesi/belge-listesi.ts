@@ -13,6 +13,8 @@ import { ApiService } from '../../../api.service';
 import { Arac, Belge } from '../../../models';
 import { tarihYaz } from '../../../tarih';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
+import { csvIndir } from '../../../csv';
 
 @Component({
     selector: 'app-belge-listesi',
@@ -26,7 +28,7 @@ export class BelgeListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly tarihYaz = tarihYaz;
     readonly belgeTurleri = ['Muayene', 'Sigorta', 'Kasko'];
 
@@ -102,10 +104,10 @@ export class BelgeListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Belge kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
@@ -119,5 +121,16 @@ export class BelgeListesi implements OnInit {
             acceptButtonStyleClass: 'p-button-danger',
             accept: () => this.api.sil('belgeler', b.id).subscribe(() => this.yukle())
         });
+    }
+    disaAktar() {
+        const basliklar = ['ID', 'Araç', 'Belge Türü', 'Bitiş Tarihi', 'Kalan Gün'];
+        const satirlar = this.belgeler().map(b => [
+            b.id,
+            b.arac ? `${b.arac.marka} ${b.arac.modelAdi} (${b.arac.plaka || '-'})` : '-',
+            b.belgeTuru,
+            b.bitisTarihi,
+            this.kalanGun(b.bitisTarihi)
+        ]);
+        csvIndir('belgeler.csv', basliklar, satirlar);
     }
 }

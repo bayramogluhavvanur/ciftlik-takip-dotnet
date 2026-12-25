@@ -7,7 +7,10 @@
             <h2 class="text-2xl font-semibold m-0">{{ 'HASAT.BASLIK' | cevir }}</h2>
             <span class="text-sm text-muted-color">{{ 'HASAT.TOPLAM_BALYA' | cevir }}: <strong>{{ toplamBalya() }}</strong></span>
         </div>
-        <p-button [label]="'HASAT.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+        <div class="flex items-center gap-2">
+            <p-button [label]="'HASAT.YENI' | cevir" icon="pi pi-plus" (onClick)="yeni()" />
+            <p-button label="CSV İndir" icon="pi pi-download" severity="secondary" [outlined]="true" (onClick)="disaAktar()" />
+        </div>
     </div>
 
     <p-table [value]="hasatlar()" [loading]="yukleniyor()" [paginator]="true" [rows]="10" [tableStyle]="{ 'min-width': '45rem' }">

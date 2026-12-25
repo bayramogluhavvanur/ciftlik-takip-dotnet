@@ -12,6 +12,7 @@ import { ToastModule } from 'primeng/toast';
 import { ApiService } from '../../../api.service';
 import { Tarla } from '../../../models';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
 
 @Component({
     selector: 'app-tarla-listesi',
@@ -36,7 +37,7 @@ export class TarlaListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     tarlalar = signal<Tarla[]>([]);
     yukleniyor = signal(false);
     dialogAcik = signal(false);
@@ -91,11 +92,11 @@ export class TarlaListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Tarla kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
             error: () => {
-                this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt sırasında bir hata oluştu.' });
+                this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') });
             }
         });
     }
@@ -110,7 +111,7 @@ export class TarlaListesi implements OnInit {
             acceptButtonStyleClass: 'p-button-danger',
             accept: () => {
                 this.api.sil('tarlalar', t.id).subscribe(() => {
-                    this.mesaj.add({ severity: 'info', summary: 'Silindi', detail: `"${t.isim}" silindi.` });
+                    this.mesaj.add({ severity: 'info', summary: this.dil.cevir('toast.silindi'), detail: this.dil.cevir('toast.kayitSilindi') });
                     this.yukle();
                 });
             }

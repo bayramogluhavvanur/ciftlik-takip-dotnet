@@ -9,6 +9,7 @@ import { LayoutService } from '@/app/layout/service/layout.service';
 import { AuthService } from '../../auth.service';
 import { DilService } from '../../dil.service';
 import { CevirPipe } from '../../cevir.pipe';
+import { environment } from '../../../environments/environment';
 
 interface BildirimOgesi {
     konu: string;
@@ -45,7 +46,7 @@ interface BildirimOgesi {
                         />
                     </g>
                 </svg>
-                <span>SAKAI</span>
+                <span>ÇİFTLİK TAKİP</span>
             </a>
         </div>
 
@@ -139,7 +140,7 @@ export class AppTopbar implements OnInit {
     }
 
     bildirimleriYukle() {
-        this.http.get<BildirimOgesi[]>('http://localhost:5080/api/bildirimler').subscribe({
+        this.http.get<BildirimOgesi[]>(`${environment.apiUrl}/bildirimler`).subscribe({
             next: (veri) => this.bildirimler.set(veri ?? []),
             error: () => this.bildirimler.set([])
         });

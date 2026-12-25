@@ -14,6 +14,8 @@ import { ApiService } from '../../../api.service';
 import { Arac, Bakim } from '../../../models';
 import { tarihYaz } from '../../../tarih';
 import { CevirPipe } from '../../../cevir.pipe';
+import { DilService } from '../../../dil.service';
+import { csvIndir } from '../../../csv';
 
 @Component({
     selector: 'app-bakim-listesi',
@@ -27,7 +29,7 @@ export class BakimListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
-
+    private dil = inject(DilService);
     readonly tarihYaz = tarihYaz;
 
     bakimlar = signal<Bakim[]>([]);
@@ -100,10 +102,10 @@ export class BakimListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Bakım kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
@@ -118,4 +120,18 @@ export class BakimListesi implements OnInit {
             accept: () => this.api.sil('bakimlar', b.id).subscribe(() => this.yukle())
         });
     }
+disaAktar() {
+    const basliklar = ['Araç', 'Bakım Türü', 'Tarih', 'Km / Saat', 'Sonraki Bakım Tarihi', 'Sonraki Bakım Km', 'Fiyat (TL)', 'Notlar'];
+    const satirlar = this.bakimlar().map((b) => [
+        b.arac ? `${b.arac.marka} ${b.arac.modelAdi}` : '-',
+        b.bakimTuru,
+        b.tarih,
+        b.kmVeyaSaat,
+        b.sonrakiBakimTarihi,
+        b.sonrakiBakimKm,
+        b.fiyat,
+        b.notlar
+    ]);
+    csvIndir('bakimlar.csv', basliklar, satirlar);
+}
 }

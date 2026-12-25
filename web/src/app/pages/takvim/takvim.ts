@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { CevirPipe } from '../../cevir.pipe';
 import { DilService } from '../../dil.service';
+import { environment } from '../../../environments/environment';
 
 interface TakvimOlayi {
     baslik: string;
@@ -172,7 +173,7 @@ export class Takvim implements OnInit {
 
     yukle() {
         this.http
-            .get<TakvimOlayi[]>(`http://localhost:5080/api/bildirimler/takvim?yil=${this.yil()}&ay=${this.ay()}`)
+            .get<TakvimOlayi[]>(`${environment.apiUrl}/bildirimler/takvim?yil=${this.yil()}&ay=${this.ay()}`)
             .subscribe({
                 next: (veri) => this.olaylar.set(veri ?? []),
                 error: () => this.olaylar.set([])

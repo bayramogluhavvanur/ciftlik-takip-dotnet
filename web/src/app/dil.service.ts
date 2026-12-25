@@ -218,7 +218,16 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'SIFRE_SIFIRLA.GIRIS_YAP': 'Giriş sayfasına dön',
         'SIFRE_SIFIRLA.GECERSIZ_LINK': 'Geçersiz veya eksik sıfırlama bağlantısı.',
         'SIFRE_SIFIRLA.BASARI_MESAJ': 'Şifre başarıyla güncellendi.',
-        'SIFRE_SIFIRLA.HATA_MESAJ': 'Şifre sıfırlanamadı.'
+        'SIFRE_SIFIRLA.HATA_MESAJ': 'Şifre sıfırlanamadı.',
+        'durum.Oldu': 'Oldu',
+        'durum.Olacak': 'Olacak',
+        'durum.Sürüde': 'Sürüde',
+        'durum.Satıldı': 'Satıldı',
+        'durum.Öldü': 'Öldü',
+        'toast.basarili': 'Başarılı',
+        'toast.silindi': 'Silindi',
+        'toast.kaydedildi': 'Kayıt kaydedildi.',
+        'toast.kayitSilindi': 'Kayıt silindi.'
     },
     en: {
         'MENU.TARLA_YONETIMI': 'Field Management',
@@ -437,7 +446,17 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'SIFRE_SIFIRLA.GIRIS_YAP': 'Back to login',
         'SIFRE_SIFIRLA.GECERSIZ_LINK': 'Invalid or missing reset link.',
         'SIFRE_SIFIRLA.BASARI_MESAJ': 'Password updated successfully.',
-        'SIFRE_SIFIRLA.HATA_MESAJ': 'Password could not be reset.'
+        'SIFRE_SIFIRLA.HATA_MESAJ': 'Password could not be reset.',
+        'durum.Oldu': 'Completed',
+        'durum.Olacak': 'Upcoming',
+        'durum.Sürüde': 'In Herd',
+        'durum.Satıldı': 'Sold',
+        'durum.Öldü': 'Deceased',
+
+        'toast.basarili': 'Success',
+        'toast.silindi': 'Deleted',
+        'toast.kaydedildi': 'Record saved.',
+        'toast.kayitSilindi': 'Record deleted.'
     }
 };
 

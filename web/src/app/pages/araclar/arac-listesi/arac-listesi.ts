@@ -13,6 +13,7 @@ import { ToastModule } from 'primeng/toast';
 import { ApiService } from '../../../api.service';
 import { Arac } from '../../../models';
 import { CevirPipe } from '../../../cevir.pipe';
+import{ DilService } from '../../../dil.service';
 
 @Component({
     selector: 'app-arac-listesi',
@@ -26,6 +27,7 @@ export class AracListesi implements OnInit {
     private fb = inject(FormBuilder);
     private mesaj = inject(MessageService);
     private onay = inject(ConfirmationService);
+    private dil = inject(DilService);
 
     readonly turler = [{ label: 'Araba', value: 'araba' }, { label: 'Traktör', value: 'traktor' }];
 
@@ -81,10 +83,10 @@ export class AracListesi implements OnInit {
         istek.subscribe({
             next: () => {
                 this.dialogAcik.set(false);
-                this.mesaj.add({ severity: 'success', summary: 'Başarılı', detail: 'Araç kaydedildi.' });
+                this.mesaj.add({ severity: 'success', summary: this.dil.cevir('toast.basarili'), detail: this.dil.cevir('toast.kaydedildi') });
                 this.yukle();
             },
-            error: () => this.mesaj.add({ severity: 'error', summary: 'Hata', detail: 'Kayıt başarısız.' })
+            error: () => this.mesaj.add({ severity: 'error', summary: this.dil.cevir('toast.hata'), detail: this.dil.cevir('toast.kayitBasarisiz') })
         });
     }
 
