@@ -6,31 +6,43 @@ import { API_URL } from './config';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private http = inject(HttpClient);
-  private router = inject(Router);
-  private readonly anahtar = 'ciftlik_token';
+    private http = inject(HttpClient);
+    private router = inject(Router);
+    private readonly anahtar = 'ciftlik_token';
 
-  get token(): string | null {
-    return localStorage.getItem(this.anahtar);
-  }
-
-  girisYapmis(): boolean {
-    return !!this.token;
-  }
-
-  giris(kullaniciAdi: string, sifre: string) {
-    return this.http
-      .post<{ token: string }>(`${API_URL}/auth/giris`, { kullaniciAdi, sifre })
-      .pipe(tap(yanit => localStorage.setItem(this.anahtar, yanit.token)));
-  }
-kayit(kullaniciAdi: string, email: string, telefon: string, sifre: string) {
-        return this.http
-            .post<{ token: string }>(`${API_URL}/auth/kayit`, { kullaniciAdi, email, telefon, sifre })
-            .pipe(tap(yanit => localStorage.setItem(this.anahtar, yanit.token)));
+    get token(): string | null {
+        return localStorage.getItem(this.anahtar);
     }
 
-  cikis() {
-    localStorage.removeItem(this.anahtar);
-    this.router.navigate(['/giris']);
-  }
+    girisYapmis(): boolean {
+        return !!this.token;
+    }
+
+    giris(kullaniciAdi: string, sifre: string) {
+        return this.http.post<{ token: string }>(`${API_URL}/auth/giris`, { kullaniciAdi, sifre }).pipe(tap((yanit) => localStorage.setItem(this.anahtar, yanit.token)));
+    }
+    kayit(kullaniciAdi: string, email: string, telefon: string, sifre: string) {
+        return this.http.post<{ token: string }>(`${API_URL}/auth/kayit`, { kullaniciAdi, email, telefon, sifre }).pipe(tap((yanit) => localStorage.setItem(this.anahtar, yanit.token)));
+    }
+
+    profilGetir() {
+        return this.http.get<{ kullaniciAdi: string; email: string; telefon: string }>('http://localhost:5080/api/auth/profil');
+    }
+
+    profilGuncelle(veri: { email: string; telefon: string }) {
+        return this.http.put<{ mesaj: string }>('http://localhost:5080/api/auth/profil', veri);
+    }
+
+    sifremiUnuttum(email: string) {
+        return this.http.post<{ mesaj: string }>('http://localhost:5080/api/auth/sifremi-unuttum', { email });
+    }
+
+    sifreSifirla(veri: { email: string; token: string; yeniSifre: string }) {
+        return this.http.post<{ mesaj: string }>('http://localhost:5080/api/auth/sifre-sifirla', veri);
+    }
+
+    cikis() {
+        localStorage.removeItem(this.anahtar);
+        this.router.navigate(['/giris']);
+    }
 }

@@ -1,18 +1,27 @@
-import { Component, inject } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { RouterModule } from '@angular/router';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { StyleClassModule } from 'primeng/styleclass';
+import { PopoverModule } from 'primeng/popover';
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '@/app/layout/service/layout.service';
 import { AuthService } from '../../auth.service';
-import {DilService} from '../../dil.service';
+import { DilService } from '../../dil.service';
 import { CevirPipe } from '../../cevir.pipe';
+
+interface BildirimOgesi {
+    konu: string;
+    altBilgi: string;
+    tarih: string;
+    tur: string;
+    route: string;
+}
 
 @Component({
     selector: 'app-topbar',
     standalone: true,
-    imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, CevirPipe],
+    imports: [RouterModule, CommonModule, StyleClassModule, PopoverModule, AppConfigurator, CevirPipe],
     template: ` <div class="layout-topbar">
         <div class="layout-topbar-logo-container">
             <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
@@ -42,18 +51,41 @@ import { CevirPipe } from '../../cevir.pipe';
 
         <div class="layout-topbar-actions">
             <div class="layout-config-menu">
-                <button type="button" class="layout-topbar-action" (click)="auth.cikis()" title="Çıkış Yap">
-                 <i class="pi pi-sign-out"></i>
-                    <span>Çıkış</span>
+                <button type="button" class="layout-topbar-action relative" (click)="bildirimPanel.toggle($event)" [title]="'topbar.bildirimler' | cevir">
+                    <i class="pi pi-bell"></i>
+                    @if (bildirimler().length > 0) {
+                        <span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] leading-4 font-bold text-center">
+                            {{ bildirimler().length }}
+                        </span>
+                    }
+                    <span>{{ 'topbar.bildirimler' | cevir }}</span>
                 </button>
-                <button
-                    type="button"
-                    class="layout-topbar-action"
-                    (click)="dil.degistir(dil.dil() === 'tr' ? 'en' : 'tr')"
-                    title="Dil Değiştir / Change Language"
->
-                   <i class="pi pi-globe"></i>
-                   <span>{{ dil.dil().toUpperCase() }}</span>
+
+                <p-popover #bildirimPanel>
+                    <div class="w-80">
+                        <div class="font-semibold pb-2 mb-2 border-b border-surface">{{ 'topbar.yaklasanBildirimler' | cevir }} ({{ bildirimler().length }})</div>
+                        @if (bildirimler().length === 0) {
+                            <div class="text-sm text-muted-color py-3 text-center">{{ 'topbar.bildirimYok' | cevir }}</div>
+                        } @else {
+                            <div class="flex flex-col gap-1 max-h-72 overflow-y-auto">
+                                @for (b of bildirimler(); track b.konu + b.tarih) {
+                                    <button type="button" class="w-full text-left p-2 rounded hover:bg-emphasis flex flex-col gap-0.5 cursor-pointer border-0 bg-transparent" (click)="bildirimeGit(b.route, bildirimPanel)">
+                                        <span class="font-medium text-sm">{{ b.konu }} {{ ('bildirim.' + b.tur) | cevir }}</span>
+                                        <span class="text-xs text-muted-color">{{ b.altBilgi }} · {{ b.tarih }}</span>
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                </p-popover>
+
+                <button type="button" class="layout-topbar-action" (click)="auth.cikis()" [title]="'topbar.cikis' | cevir">
+                    <i class="pi pi-sign-out"></i>
+                    <span>{{ 'topbar.cikis' | cevir }}</span>
+                </button>
+                <button type="button" class="layout-topbar-action" (click)="dil.degistir(dil.dil() === 'tr' ? 'en' : 'tr')" title="Dil Değiştir / Change Language">
+                    <i class="pi pi-globe"></i>
+                    <span>{{ dil.dil().toUpperCase() }}</span>
                 </button>
                 <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()">
                     <i [ngClass]="{ 'pi ': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
@@ -80,30 +112,43 @@ import { CevirPipe } from '../../cevir.pipe';
 
             <div class="layout-topbar-menu hidden lg:block">
                 <div class="layout-topbar-menu-content">
-                    
-                    <button type="button" class="layout-topbar-action">
+                    <button type="button" class="layout-topbar-action" routerLink="/takvim">
                         <i class="pi pi-calendar"></i>
-                        <span>Calendar</span>
+                        <span>{{ 'topbar.takvim' | cevir }}</span>
                     </button>
-                    <button type="button" class="layout-topbar-action">
-                        <i class="pi pi-inbox"></i>
-                        <span>Messages</span>
-                    </button>
-                    <button type="button" class="layout-topbar-action">
+                    <button type="button" class="layout-topbar-action" routerLink="/profil">
                         <i class="pi pi-user"></i>
-                        <span>Profile</span>
+                        <span>{{ 'topbar.profil' | cevir }}</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>`
 })
-export class AppTopbar {
+export class AppTopbar implements OnInit {
+    private http = inject(HttpClient);
+    private router = inject(Router);
     auth = inject(AuthService);
     dil = inject(DilService);
-    items!: MenuItem[];
-
     layoutService = inject(LayoutService);
+
+    bildirimler = signal<BildirimOgesi[]>([]);
+
+    ngOnInit() {
+        this.bildirimleriYukle();
+    }
+
+    bildirimleriYukle() {
+        this.http.get<BildirimOgesi[]>('http://localhost:5080/api/bildirimler').subscribe({
+            next: (veri) => this.bildirimler.set(veri ?? []),
+            error: () => this.bildirimler.set([])
+        });
+    }
+
+    bildirimeGit(route: string, panel: { hide: () => void }) {
+        panel.hide();
+        this.router.navigate([route]);
+    }
 
     toggleDarkMode() {
         this.layoutService.layoutConfig.update((state) => ({

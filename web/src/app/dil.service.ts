@@ -182,6 +182,43 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'ARAC.MODEL': 'Model',
         'ARAC.KM_CALISMA': 'Km / Çalışma Saati',
         'ARAC.YOK': 'Henüz araç kaydı yok.',
+        'PROFIL.BASLIK': 'Profil',
+        'PROFIL.KULLANICI_ADI': 'Kullanıcı Adı',
+        'PROFIL.SIFRE': 'Şifre',
+        'TAKVIM.BUGUN': 'Bugün',
+        'TAKVIM.BELGE': 'Belge',
+        'TAKVIM.ASI': 'Aşı',
+        'TAKVIM.BAKIM': 'Bakım',
+        'TAKVIM.KAYITLI_OLAYLAR': 'Kayıtlı Olaylar',
+        'TAKVIM.DAHA': 'daha',
+        'TAKVIM.OLAY_YOK': 'Bu gün için kayıtlı olay bulunmuyor.',
+
+        'topbar.bildirimler': 'Bildirimler',
+        'topbar.yaklasanBildirimler': 'Yaklaşan Bildirimler',
+        'topbar.bildirimYok': 'Önümüzdeki 30 gün için bildirim yok.',
+        'topbar.cikis': 'Çıkış',
+        'topbar.takvim': 'Takvim',
+        'topbar.profil': 'Profil',
+
+        'bildirim.belge': 'süresi doluyor',
+        'bildirim.asi': 'aşısı yaklaşıyor',
+        'bildirim.bakim': 'bakımı yaklaşıyor',
+
+        'SIFREMI_UNUTTUM.BASLIK': 'Şifremi Unuttum',
+        'SIFREMI_UNUTTUM.ACIKLAMA': 'Kayıtlı e-posta adresini gir, sıfırlama bağlantısını gönderelim.',
+        'SIFREMI_UNUTTUM.EPOSTA': 'E-posta',
+        'SIFREMI_UNUTTUM.LINK_GONDER': 'Sıfırlama Linki Gönder',
+        'SIFREMI_UNUTTUM.GIRIS_YAP': 'Giriş sayfasına dön',
+        'SIFREMI_UNUTTUM.BASARI_MESAJ': 'E-posta kayıtlıysa şifre sıfırlama bağlantısı gönderildi.',
+        'SIFREMI_UNUTTUM.HATA_MESAJ': 'İşlem sırasında bir hata oluştu.',
+
+        'SIFRE_SIFIRLA.BASLIK': 'Yeni Şifre Belirle',
+        'SIFRE_SIFIRLA.YENI_SIFRE': 'Yeni Şifre',
+        'SIFRE_SIFIRLA.GUNCELLE': 'Şifreyi Güncelle',
+        'SIFRE_SIFIRLA.GIRIS_YAP': 'Giriş sayfasına dön',
+        'SIFRE_SIFIRLA.GECERSIZ_LINK': 'Geçersiz veya eksik sıfırlama bağlantısı.',
+        'SIFRE_SIFIRLA.BASARI_MESAJ': 'Şifre başarıyla güncellendi.',
+        'SIFRE_SIFIRLA.HATA_MESAJ': 'Şifre sıfırlanamadı.'
     },
     en: {
         'MENU.TARLA_YONETIMI': 'Field Management',
@@ -364,7 +401,43 @@ const SOZLUK: Record<'tr' | 'en', Record<string, string>> = {
         'ARAC.MODEL': 'Model',
         'ARAC.KM_CALISMA': 'Km / Working Hours',
         'ARAC.YOK': 'No vehicle records yet.',
-        
+        'PROFIL.BASLIK': 'Profile',
+        'PROFIL.KULLANICI_ADI': 'Username',
+        'PROFIL.SIFRE': 'Password',
+        'TAKVIM.BUGUN': 'Today',
+        'TAKVIM.BELGE': 'Document',
+        'TAKVIM.ASI': 'Vaccine',
+        'TAKVIM.BAKIM': 'Maintenance',
+        'TAKVIM.KAYITLI_OLAYLAR': 'Recorded Events',
+        'TAKVIM.DAHA': 'more',
+        'TAKVIM.OLAY_YOK': 'No events recorded for this day.',
+
+        'topbar.bildirimler': 'Notifications',
+        'topbar.yaklasanBildirimler': 'Upcoming Notifications',
+        'topbar.bildirimYok': 'No notifications for the next 30 days.',
+        'topbar.cikis': 'Logout',
+        'topbar.takvim': 'Calendar',
+        'topbar.profil': 'Profile',
+
+        'bildirim.belge': 'is expiring soon',
+        'bildirim.asi': 'vaccine is due soon',
+        'bildirim.bakim': 'maintenance is due soon',
+
+        'SIFREMI_UNUTTUM.BASLIK': 'Forgot Password',
+        'SIFREMI_UNUTTUM.ACIKLAMA': 'Enter your registered email address and we will send you a reset link.',
+        'SIFREMI_UNUTTUM.EPOSTA': 'Email',
+        'SIFREMI_UNUTTUM.LINK_GONDER': 'Send Reset Link',
+        'SIFREMI_UNUTTUM.GIRIS_YAP': 'Back to login',
+        'SIFREMI_UNUTTUM.BASARI_MESAJ': 'If the email is registered, a password reset link has been sent.',
+        'SIFREMI_UNUTTUM.HATA_MESAJ': 'An error occurred during the operation.',
+
+        'SIFRE_SIFIRLA.BASLIK': 'Set New Password',
+        'SIFRE_SIFIRLA.YENI_SIFRE': 'New Password',
+        'SIFRE_SIFIRLA.GUNCELLE': 'Update Password',
+        'SIFRE_SIFIRLA.GIRIS_YAP': 'Back to login',
+        'SIFRE_SIFIRLA.GECERSIZ_LINK': 'Invalid or missing reset link.',
+        'SIFRE_SIFIRLA.BASARI_MESAJ': 'Password updated successfully.',
+        'SIFRE_SIFIRLA.HATA_MESAJ': 'Password could not be reset.'
     }
 };
 

@@ -30,6 +30,9 @@ export class AppMenu {
 
             this.model = [
                 {
+                    label: 'Profil', icon: 'pi pi-fw pi-user', routerLink: ['/profil'] 
+                },
+                {
                     label: this.dil.cevir('MENU.TARLA_YONETIMI'),
                     items: [
                         { label: this.dil.cevir('MENU.TARLALAR'), icon: 'pi pi-fw pi-map', routerLink: ['/tarlalar'] },

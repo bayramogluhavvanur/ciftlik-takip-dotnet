@@ -17,6 +17,7 @@ import { AuthService } from '../../auth.service';
                 <div class="text-center mb-6">
                     <div class="text-surface-900 dark:text-surface-0 text-2xl font-semibold mb-1">Çiftlik Takip</div>
                     <span class="text-muted-color text-sm">Devam etmek için giriş yapın</span>
+
                 </div>
 
                 <form [formGroup]="form" (ngSubmit)="giris()" class="flex flex-col gap-4">
@@ -29,14 +30,14 @@ import { AuthService } from '../../auth.service';
                         <label class="block text-surface-900 dark:text-surface-0 font-medium mb-2">Şifre</label>
                         <p-password formControlName="sifre" [toggleMask]="true" [feedback]="false" styleClass="w-full" inputStyleClass="w-full" placeholder="Şifreniz" />
                     </div>
-
+                    <a routerLink="/sifremi-unuttum" class="text-sm text-primary hover:underline">Şifremi Unuttum</a>
                     @if (hata()) {
                         <p-message severity="error" [text]="hata()" />
                     }
 
                     <p-button type="submit" label="Giriş Yap" styleClass="w-full mt-2" [loading]="yukleniyor()" [disabled]="form.invalid" />
                 </form>
-
+                    
                 <div class="text-center mt-5 text-sm text-muted-color">
                     Hesabın yok mu?
                     <a routerLink="/kayit" class="text-primary font-medium no-underline hover:underline ml-1">Kayıt Ol</a>

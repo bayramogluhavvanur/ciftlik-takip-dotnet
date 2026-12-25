@@ -14,7 +14,25 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
+  db-backup:
+    image: postgres:17-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./backups:/backups
+    entrypoint: >
+      sh -c "while true; do
+        pg_dump | gzip > /backups/ciftlik_$$(date +%Y%m%d_%H%M).sql.gz;
+        find /backups -name '*.sql.gz' -mtime +14 -delete;
+        sleep 86400;
+      done"
+    restart: unless-stopped
   redis:
     image: redis:7-alpine
     ports:
